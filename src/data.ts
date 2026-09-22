@@ -31,6 +31,23 @@ export const about = {
 export const projects = [
   {
     index: '01',
+    title: 'Tatalaku',
+    tags: ['Next.js 15', 'Tiptap', 'Monorepo'],
+    description: 'A Notion-like collaborative workspace built around a block-based editor. Architected as a pnpm monorepo — Next.js 15 web app, Express + MongoDB API, and Zod schemas shared across the stack.',
+    infoBg: 'bg-[#F4F2ED]',
+    mediaBg: 'bg-[#1A1A1A]',
+    // Opening this card expands into a full case-study modal (see ProjectModal).
+    // `caseStudy` keys into the `caseStudies` map below. The href is only a
+    // no-JS fallback — the click handler preventDefaults and opens the modal.
+    href: 'https://tatalaku.up.railway.app/login',
+    caseStudy: 'tatalaku',
+    // ponytail: no product screenshot yet — the card renders the built-in
+    // <EditorMockup/>. Drop a real image path here to override later.
+    image: '',
+    imageAlt: 'Tatalaku',
+  },
+  {
+    index: '02',
     title: 'Cuplikan',
     tags: ['React.js', 'Tailwind', 'TMDB API'],
     description: 'A web application built with React.js and Tailwind CSS, utilizing the public API from api.themoviedb.org to display movie and TV show data.',
@@ -41,7 +58,7 @@ export const projects = [
     href: 'https://cuplikan-netflix.vercel.app/',
   },
   {
-    index: '02',
+    index: '03',
     title: 'AlteaCare Lite',
     tags: ['Healthcare', '2022 - 2023'],
     description: 'Teleconsultation, doctor appointment, and booking lab web app built with Next.js, Tailwind, TypeScript, Redux Toolkit, and PWA.',
@@ -52,7 +69,7 @@ export const projects = [
     href: '#',
   },
   {
-    index: '03',
+    index: '04',
     title: 'Wadhbank',
     tags: ['Digital Banking', '2022'],
     description: 'A shariah digital banking platform consisting of landing page and dashboard, built with Next.js and TypeScript.',
@@ -63,7 +80,7 @@ export const projects = [
     href: '#',
   },
   {
-    index: '04',
+    index: '05',
     title: 'Alphaveritas',
     tags: ['Ad Tech', '2021'],
     description: 'A multiple advertisement management dashboard integrating Facebook Ads API and Twitter Ads API, built with React.js.',
@@ -74,6 +91,47 @@ export const projects = [
     href: '#',
   },
 ];
+
+export const tatalaku = {
+  label: 'Case Study',
+  index: '01',
+  title: 'Tatalaku',
+  tagline: 'A Notion-like workspace where every paragraph, heading, and list is a block you can rearrange.',
+  liveHref: 'https://tatalaku.up.railway.app/login',
+  codeHref: 'https://github.com/restuba',
+  // Architecture story — the reason this one is a case study, not just a card.
+  architecture: [
+    {
+      index: '(01)',
+      title: 'Monorepo, one source of truth',
+      body: 'pnpm workspaces tie a Next.js 15 web app and an Express + MongoDB API together. Domain types live once in a shared package as Zod schemas, so the same validation guards both the client form and the server route.',
+    },
+    {
+      index: '(02)',
+      title: 'A block editor with Tiptap',
+      body: 'The writing surface is built on Tiptap — content is modelled as blocks rather than a flat string, so headings, lists, and paragraphs can be reordered and restyled without losing state.',
+    },
+    {
+      index: '(03)',
+      title: 'Auth that stays out of the way',
+      body: 'JWT access tokens pair with a refresh token kept in an httpOnly cookie, and a Next.js middleware gates the workspace routes — sessions persist across reloads without exposing tokens to scripts.',
+    },
+  ],
+  stack: [
+    { group: 'Web', items: ['Next.js 15', 'React 19', 'Tailwind', 'Zustand', 'Tiptap'] },
+    { group: 'API', items: ['Express', 'MongoDB', 'Mongoose', 'JWT'] },
+    { group: 'Shared', items: ['TypeScript', 'Zod'] },
+    { group: 'Tooling', items: ['pnpm', 'ESLint', 'Vitest', 'Husky'] },
+  ],
+};
+
+export type CaseStudy = typeof tatalaku;
+
+// Keyed lookup so a project card can open its case study in the modal.
+// Add future case studies here and set `caseStudy: '<key>'` on the project.
+export const caseStudies: Record<string, CaseStudy> = {
+  tatalaku,
+};
 
 export const expertiseHeading = {
   label: 'What I do',

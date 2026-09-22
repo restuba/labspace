@@ -1,12 +1,34 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { projects } from '../data';
+import { projects, caseStudies, type CaseStudy } from '../data';
+import EditorMockup from './EditorMockup';
+import ProjectModal from './ProjectModal';
+
+interface ModalState {
+  caseStudy: CaseStudy;
+  /** Viewport point where the user clicked — the circular reveal grows from here. */
+  origin: { x: number; y: number };
+}
 
 export default function Projects() {
   const wrapperRef = useRef<HTMLElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const [modal, setModal] = useState<ModalState | null>(null);
+
+  // A card with a `caseStudy` key expands into the modal with a circular reveal
+  // growing from the exact click point. External projects keep their link.
+  const openCaseStudy = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    key: string | undefined,
+  ) => {
+    if (!key) return;
+    const study = caseStudies[key];
+    if (!study) return;
+    e.preventDefault();
+    setModal({ caseStudy: study, origin: { x: e.clientX, y: e.clientY } });
+  };
 
   useGSAP(() => {
     const wrapper = wrapperRef.current;
@@ -134,8 +156,9 @@ export default function Projects() {
             <a
               key={p.index}
               href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={p.caseStudy ? undefined : '_blank'}
+              rel={p.caseStudy ? undefined : 'noopener noreferrer'}
+              onClick={(e) => openCaseStudy(e, p.caseStudy)}
               className="project-card absolute inset-0 flex flex-col md:flex-row rounded-2xl overflow-hidden cursor-pointer group"
               style={{ zIndex: (projects.length - i) * 10 }}
             >
@@ -164,24 +187,38 @@ export default function Projects() {
                 </div>
                 <div className="project-cta flex items-center gap-3">
                   <span className="text-xs uppercase tracking-[0.2em] font-medium opacity-40 group-hover:opacity-100 group-hover:text-accent transition-all duration-300">
-                    View project
+                    {p.caseStudy ? 'View case study' : 'View project'}
                   </span>
                   <span className="text-sm opacity-40 group-hover:opacity-100 group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
                 </div>
               </div>
 
-              {/* Media */}
+              {/* Media — real image, or a built-in mockup when no asset exists yet */}
               <div className={`project-media w-full md:w-[60%] h-60 md:h-auto overflow-hidden relative ${p.mediaBg}`}>
-                <img
-                  src={p.image}
-                  className="project-img w-full h-full object-cover origin-right grayscale group-hover:grayscale-0 transition-all duration-500"
-                  alt={p.imageAlt}
-                />
+                {p.image ? (
+                  <img
+                    src={p.image}
+                    className="project-img w-full h-full object-cover origin-right grayscale group-hover:grayscale-0 transition-all duration-500"
+                    alt={p.imageAlt}
+                  />
+                ) : (
+                  <div className="project-img w-full h-full flex items-center justify-center p-6 md:p-10">
+                    <EditorMockup variant="compact" />
+                  </div>
+                )}
               </div>
             </a>
           ))}
         </div>
       </div>
+
+      {modal && (
+        <ProjectModal
+          caseStudy={modal.caseStudy}
+          origin={modal.origin}
+          onClose={() => setModal(null)}
+        />
+      )}
     </section>
   );
 }
