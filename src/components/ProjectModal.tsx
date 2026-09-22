@@ -3,6 +3,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
+import Lenis from 'lenis';
 import type { CaseStudy } from '../data';
 import { getLenis } from '../hooks/useScrollReady';
 import EditorMockup from './EditorMockup';
@@ -127,15 +128,6 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
       }
     });
 
-    // Read-progress bar in the sticky header, driven by panel scroll.
-    const onScroll = () => {
-      const bar = progressRef.current;
-      if (!bar) return;
-      const max = panel.scrollHeight - panel.clientHeight;
-      bar.style.transform = `scaleX(${max > 0 ? panel.scrollTop / max : 0})`;
-    };
-    panel.addEventListener('scroll', onScroll, { passive: true });
-
     // Closing collapses the circle back to the original click point.
     close.current = () => {
       if (closingRef.current) return;
@@ -175,36 +167,63 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
         }, 0.35);
     };
 
-    return () => {
-      panel.removeEventListener('scroll', onScroll);
-      ctx.revert();
-    };
+    return () => ctx.revert();
     // Click point is fixed for the modal's lifetime; onClose is stable.
   }, [origin.x, origin.y, onClose]);
 
-  // ── Scroll lock + Lenis pause + Esc + focus ────────────────────────────
+  // ── Scroll lock + modal-scoped smooth scroll + Esc + focus ─────────────
   useEffect(() => {
-    const lenis = getLenis();
+    const pageLenis = getLenis();
+    const panel = panelRef.current;
+    const contentEl = contentRef.current;
 
-    // Lenis owns the scroll lock: stop() adds `.lenis-stopped` to <html> which
-    // sets overflow:hidden (see index.css). We deliberately DON'T also toggle
-    // body.overflow when Lenis is present — doing both was resetting the scroll
-    // position and shifting the page up as the reveal began. Only fall back to
-    // a manual body lock when Lenis isn't available.
+    // Pause the page's Lenis. stop() adds `.lenis-stopped` to <html> which sets
+    // overflow:hidden (see index.css) — that's the scroll lock. We deliberately
+    // DON'T also toggle body.overflow here: doing both reset the scroll position
+    // and shifted the page up as the reveal began. Manual body lock is only a
+    // fallback for when the page Lenis isn't available.
     let prevOverflow = '';
     let prevPaddingRight = '';
-    if (lenis) {
-      lenis.stop();
+    if (pageLenis) {
+      pageLenis.stop();
     } else {
       const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
       prevOverflow = document.body.style.overflow;
       prevPaddingRight = document.body.style.paddingRight;
       document.body.style.overflow = 'hidden';
-      // Pad by the scrollbar width so hiding it doesn't shift the page.
       if (scrollbarW > 0) document.body.style.paddingRight = `${scrollbarW}px`;
     }
 
-    panelRef.current?.focus();
+    // A second Lenis instance scoped to the modal panel gives the content the
+    // same buttery scroll as the page. Same easing/duration keeps the "voice"
+    // consistent with App.tsx's main instance.
+    let modalLenis: Lenis | null = null;
+    let rafId = 0;
+    if (panel && contentEl) {
+      modalLenis = new Lenis({
+        wrapper: panel,
+        content: contentEl,
+        duration: 1.4,
+        easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+        smoothWheel: true,
+        syncTouch: false,
+      });
+
+      // Read-progress bar in the sticky header, driven by Lenis (not scrollTop —
+      // Lenis transforms the content, so scrollTop stays 0).
+      modalLenis.on('scroll', (e: { progress: number }) => {
+        const bar = progressRef.current;
+        if (bar) bar.style.transform = `scaleX(${e.progress})`;
+      });
+
+      const raf = (time: number) => {
+        modalLenis?.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
+      rafId = requestAnimationFrame(raf);
+    }
+
+    panel?.focus();
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close.current();
@@ -213,8 +232,10 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
 
     return () => {
       window.removeEventListener('keydown', onKey);
-      if (lenis) {
-        lenis.start();
+      cancelAnimationFrame(rafId);
+      modalLenis?.destroy();
+      if (pageLenis) {
+        pageLenis.start();
       } else {
         document.body.style.overflow = prevOverflow;
         document.body.style.paddingRight = prevPaddingRight;
@@ -237,7 +258,6 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
         ref={panelRef}
         tabIndex={-1}
         className="modal-panel absolute inset-0 bg-primary text-bg overflow-y-auto overflow-x-hidden outline-none"
-        data-lenis-prevent
       >
         {/* Sticky chrome: label + title + read progress */}
         <div
