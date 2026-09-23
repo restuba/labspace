@@ -203,14 +203,14 @@ export default function Projects() {
                     {p.title}
                   </h3>
                   <div className="project-desc">
-                    <p className="text-sm md:text-base text-paper/50 leading-relaxed max-w-sm">{p.description}</p>
+                    <p className="text-sm md:text-base text-paper/70 leading-relaxed max-w-sm">{p.description}</p>
                   </div>
                 </div>
                 <div className="project-cta flex items-center gap-3 pt-6 border-t border-paper/10">
-                  <span className="text-xs uppercase tracking-[0.25em] font-mono font-medium text-paper/50 group-hover:text-accent transition-colors duration-300">
+                  <span className="text-xs uppercase tracking-[0.25em] font-mono font-medium text-paper/70 group-hover:text-accent transition-colors duration-300">
                     {p.caseStudy ? 'View case study' : 'View project'}
                   </span>
-                  <span className="text-sm text-paper/50 group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
+                  <span className="text-sm text-paper/70 group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
                 </div>
               </div>
 

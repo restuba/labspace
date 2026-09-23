@@ -30,12 +30,16 @@ export default function App() {
   useEffect(() => {
     if (!pageReady) return;
 
+    // Respect reduced-motion: keep Lenis (other components call getLenis for
+    // scrollTo/lock) but drop the smooth momentum so scrolling is 1:1 native.
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const lenis = new Lenis({
       // Slightly longer glide smooths all scroll — including the card-stack —
       // without touching the GSAP timeline, so card/counter sync is preserved.
       duration: 1.6,
       easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
-      smoothWheel: true,
+      smoothWheel: !reduced,
       syncTouch: false,
     });
     const tick = (time: number) => lenis.raf(time * 1000);

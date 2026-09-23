@@ -295,7 +295,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
             <div className="relative">
               <div className="flex items-center gap-4 mb-8" data-modal-item>
                 <span className="w-10 h-px bg-accent" />
-                <span className="eyebrow text-paper/50">
+                <span className="eyebrow text-paper/60">
                   [
                   {' '}
                   {caseStudy.index}
@@ -327,7 +327,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
                   href={caseStudy.codeHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="eyebrow text-paper/40 hover:text-accent pb-1 transition-colors duration-300"
+                  className="eyebrow text-paper/60 hover:text-accent pb-1 transition-colors duration-300"
                 >
                   View code ↗
                 </a>
@@ -341,7 +341,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
 
           {/* Architecture */}
           <div className="flex items-center gap-4 mb-8" data-modal-item>
-            <span className="eyebrow text-paper/40">[ Architecture ]</span>
+            <span className="eyebrow text-paper/60">[ Architecture ]</span>
             <span className="flex-1 h-px bg-paper/10" />
           </div>
           <h3 className="display text-4xl md:text-6xl font-semibold uppercase leading-[1] mb-12 md:mb-16 max-w-3xl" data-modal-item>
@@ -359,14 +359,14 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
                 <h4 className="display text-xl md:text-2xl font-semibold uppercase mb-4 leading-tight">
                   {item.title}
                 </h4>
-                <p className="text-sm md:text-[15px] opacity-50 leading-relaxed">{item.body}</p>
+                <p className="text-sm md:text-[15px] opacity-70 leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
 
           {/* Tech stack */}
           <div className="flex items-center gap-4 mb-10" data-modal-item>
-            <span className="eyebrow text-paper/40">[ Stack ]</span>
+            <span className="eyebrow text-paper/60">[ Stack ]</span>
             <span className="flex-1 h-px bg-paper/10" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
@@ -374,7 +374,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
               <div key={group.group} className="pt-5 border-t border-paper/15" data-modal-item>
                 <div className="flex items-center gap-3 mb-5">
                   <span className="w-2 h-2 bg-accent" />
-                  <span className="eyebrow text-paper/40">
+                  <span className="eyebrow text-paper/60">
                     {group.group}
                   </span>
                 </div>

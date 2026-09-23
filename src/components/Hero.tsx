@@ -62,6 +62,8 @@ export default function Hero({ ready }: Props) {
   useEffect(() => {
     const canvas = canvasRef.current;
     const section = sectionRef.current;
+    // Skip the animated particle field entirely under reduced-motion.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!ready || !canvas || !section) return;
 
     const ctx = canvas.getContext('2d')!;

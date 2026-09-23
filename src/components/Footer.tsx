@@ -32,21 +32,21 @@ export default function Footer() {
       {/* Info grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-paper/15 pt-10 mb-16 md:mb-24" data-section-reveal-item>
         <div>
-          <span className="eyebrow opacity-40 block mb-3">Name</span>
+          <span className="eyebrow opacity-60 block mb-3">Name</span>
           <p className="text-sm text-paper">{footer.personal.name}</p>
         </div>
         <div>
-          <span className="eyebrow opacity-40 block mb-3">Location</span>
+          <span className="eyebrow opacity-60 block mb-3">Location</span>
           <p className="text-sm text-paper">{footer.personal.location}</p>
         </div>
         <div>
-          <span className="eyebrow opacity-40 block mb-3">Email</span>
+          <span className="eyebrow opacity-60 block mb-3">Email</span>
           <a href={`mailto:${footer.personal.email}`} className="text-sm footer-link text-paper inline-block">
             {footer.personal.email}
           </a>
         </div>
         <div>
-          <span className="eyebrow opacity-40 block mb-3">Social</span>
+          <span className="eyebrow opacity-60 block mb-3">Social</span>
           <ul className="flex flex-col gap-1.5 text-sm">
             {footer.social.map((item) => (
               <li key={item.label}>

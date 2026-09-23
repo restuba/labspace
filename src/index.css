@@ -100,9 +100,6 @@ body { margin: 0; overflow-x: clip; }
   transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .project-card:hover .duotone-lime { filter: none; }
-@media (prefers-reduced-motion: reduce) {
-  .duotone-lime { transition: none; }
-}
 .project-progress { will-change: width; transition: width 0.1s linear; }
 .counter-current { display: inline-block; will-change: transform, opacity; }
 
@@ -237,11 +234,6 @@ body { margin: 0; overflow-x: clip; }
 .hero-marquee { display: flex; width: max-content; will-change: transform; animation: heroMarquee 32s linear infinite; }
 @keyframes heroMarquee { to { transform: translateX(-50%); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-split > .hero-split-layer { display: none; }
-  .hero-marquee { animation: none; }
-}
-
 /* ── Grain/noise overlay ── */
 .grain-overlay {
   position: fixed;
@@ -289,10 +281,23 @@ body { margin: 0; overflow-x: clip; }
   * { cursor: none !important; }
 }
 
-/* ── Reduced motion ── */
+/* ── Reduced motion ──
+   Consolidated: kill decorative + looping motion, and neutralise the
+   entrance transforms so nothing stays stuck off-screen or transparent.
+   JS-driven motion (Lenis, particles, scramble) is disabled in App.tsx /
+   the components via a matchMedia check. */
 @media (prefers-reduced-motion: reduce) {
   .hero-orb,
   #hero-particles { display: none; }
-  .scroll-line-anim { animation: none; }
+  .scroll-line-anim,
+  .mock-caret,
+  .hero-marquee,
+  .brutal-marquee { animation: none !important; }
+  .hero-split > .hero-split-layer { display: none; }
   .reveal-line-inner { transform: none; opacity: 1; }
+  .duotone-lime { transition: none; }
+  /* Any element still relying on a JS entrance reveal must not be invisible. */
+  [data-reveal],
+  [data-modal-item],
+  [data-section-reveal-item] { opacity: 1 !important; }
 }

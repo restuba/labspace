@@ -74,6 +74,12 @@ export default function CTA() {
       start: 'top 70%',
       once: true,
       onEnter: () => {
+        // Reduced-motion: show the word statically, skip the scramble loop.
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const [firstWord] = cta.scrambleWords;
+          target.textContent = firstWord;
+          return;
+        }
         timeoutId = window.setTimeout(scramble, 600);
       },
     });
