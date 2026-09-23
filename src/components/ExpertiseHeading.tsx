@@ -5,25 +5,26 @@ export default function ExpertiseHeading() {
   return (
     <section
       id="expertise-heading"
-      className="dark-section py-32 md:py-48 px-6 md:px-10 bg-primary text-bg relative overflow-hidden"
+      className="bg-accent text-ink py-24 md:py-40 px-6 md:px-10 relative overflow-hidden"
     >
-      <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at 30% 50%, rgba(248,231,49,0.08), transparent 60%)' }}
-      />
-      <div className="max-w-6xl mx-auto relative z-10">
-        <span
-          className="reveal-line inline-block text-xs uppercase tracking-[0.3em] font-medium opacity-40 mb-12"
-          data-reveal
-        >
+      {/* Eyebrow row */}
+      <div className="flex items-center justify-between border-b border-ink/20 pb-5 mb-14 md:mb-20">
+        <span className="reveal-line eyebrow inline-block" data-reveal>
+          [ 02 —
+          {' '}
           {expertiseHeading.label}
+          {' '}
+          ]
         </span>
-        <h2 className="text-4xl md:text-[5vw] font-serif font-semibold leading-[1.1] tracking-tight">
-          {expertiseHeading.lines.map((line, i) => (
-            <span key={i} className="reveal-line" data-reveal>{line}</span>
-          ))}
-        </h2>
+        <span className="eyebrow hidden md:inline">✳ ✳ ✳</span>
       </div>
+
+      {/* Giant ink-on-lime statement, mepet edge */}
+      <h2 className="display display-tight text-[13vw] md:text-[8.5vw] font-semibold uppercase">
+        {expertiseHeading.lines.map((line, i) => (
+          <span key={i} className="reveal-line" data-reveal>{line}</span>
+        ))}
+      </h2>
     </section>
   );
 }

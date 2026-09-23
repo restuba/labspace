@@ -108,7 +108,7 @@ export default function Projects() {
         scale: 0.96, y: -20, transformOrigin: 'center top', duration: 0.8, ease: 'power2.inOut',
       }, `${label}+=0.15`);
       tl.to(card, {
-        clipPath: 'inset(0 0 100% 0 round 16px)', duration: 0.8, ease: 'power2.inOut',
+        clipPath: 'inset(0 0 100% 0)', duration: 0.8, ease: 'power2.inOut',
       }, `${label}+=0.15`);
       tl.to({}, { duration: 0.12 });
     });
@@ -148,28 +148,28 @@ export default function Projects() {
   }, { scope: wrapperRef });
 
   return (
-    <section id="projects" ref={wrapperRef} className="project-wrapper relative">
+    <section id="projects" ref={wrapperRef} className="project-wrapper dark-section relative bg-ink text-paper">
       <div className="project-sticky sticky top-0 h-screen w-full flex flex-col px-6 md:px-10 pt-24 pb-6">
-        {/* Header row */}
-        <div className="w-full flex items-center justify-between mb-4">
+        {/* Header row — editorial statement + oversized index */}
+        <div className="w-full flex items-end justify-between mb-4 border-b border-paper/15 pb-4">
           <div className="flex items-center gap-4">
-            <div className="section-line w-0 h-px bg-primary/30" />
-            <h2 className="text-xs uppercase tracking-[0.3em] font-medium">Selected Work</h2>
+            <span className="text-accent">✳</span>
+            <h2 className="eyebrow">[ 01 — Selected Work ]</h2>
           </div>
-          <div className="project-counter flex items-baseline gap-1.5">
-            <span ref={counterRef} className="counter-current text-3xl md:text-4xl font-serif font-semibold leading-none tabular-nums">01</span>
-            <span className="text-sm opacity-20 font-light">/</span>
-            <span className="text-sm opacity-20 font-light">{String(projects.length).padStart(2, '0')}</span>
+          <div className="project-counter flex items-baseline gap-1.5 font-mono">
+            <span ref={counterRef} className="counter-current display text-4xl md:text-6xl font-bold leading-none tabular-nums text-accent">01</span>
+            <span className="text-sm opacity-30">/</span>
+            <span className="text-sm opacity-30">{String(projects.length).padStart(2, '0')}</span>
           </div>
         </div>
 
-        {/* Progress bar */}
-        <div className="w-full h-[2px] bg-black/5 mb-4 rounded-full overflow-hidden">
-          <div ref={progressRef} className="project-progress h-full bg-accent rounded-full" style={{ width: '0%' }} />
+        {/* Progress bar — hard-edged brutalist rail */}
+        <div className="w-full h-[3px] bg-paper/10 mb-4 overflow-hidden">
+          <div ref={progressRef} className="project-progress h-full bg-accent" style={{ width: '0%' }} />
         </div>
 
-        {/* Card stack */}
-        <div className="project-stack relative flex-1 w-full overflow-hidden rounded-2xl border border-black/[0.04]">
+        {/* Card stack — sharp corners, hard border */}
+        <div className="project-stack relative flex-1 w-full overflow-hidden border border-paper/25">
           {projects.map((p, i) => (
             <a
               key={p.index}
@@ -177,46 +177,48 @@ export default function Projects() {
               target={p.caseStudy ? undefined : '_blank'}
               rel={p.caseStudy ? undefined : 'noopener noreferrer'}
               onClick={(e) => openCaseStudy(e, p.caseStudy)}
-              className="project-card absolute inset-0 flex flex-col md:flex-row rounded-2xl overflow-hidden cursor-pointer group"
+              className="project-card absolute inset-0 flex flex-col md:flex-row overflow-hidden cursor-pointer group"
               style={{ zIndex: (projects.length - i) * 10 }}
             >
-              {/* Info */}
-              <div className={`project-info w-full md:w-[40%] p-6 md:p-10 flex flex-col justify-between ${p.infoBg} relative z-10`}>
+              {/* Info — ink panel, mono typographic system */}
+              <div className="project-info w-full md:w-[42%] p-6 md:p-10 flex flex-col justify-between bg-ink text-paper relative z-10">
                 <div>
-                  <div className="flex items-start justify-between mb-4">
-                    <span className="text-[11px] font-mono font-medium opacity-25">{p.index}</span>
-                    <div className="flex gap-2">
+                  <div className="flex items-start justify-between mb-8">
+                    <span className="text-4xl md:text-5xl font-serif font-bold leading-none text-paper/15 tabular-nums">
+                      {p.index}
+                    </span>
+                    <div className="flex flex-wrap gap-2 justify-end max-w-[60%]">
                       {p.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="project-tag text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/[0.03] font-medium opacity-50"
+                          className="project-tag text-[10px] uppercase tracking-widest px-2.5 py-1 border border-paper/20 font-mono text-paper/60"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <h3 className="project-title text-4xl md:text-6xl font-serif font-semibold tracking-tight leading-none mb-6">
+                  <h3 className="project-title text-4xl md:text-6xl font-serif font-bold uppercase tracking-tight leading-[0.9] mb-6">
                     {p.title}
                   </h3>
                   <div className="project-desc">
-                    <p className="text-sm md:text-base opacity-50 leading-relaxed max-w-sm">{p.description}</p>
+                    <p className="text-sm md:text-base text-paper/50 leading-relaxed max-w-sm">{p.description}</p>
                   </div>
                 </div>
-                <div className="project-cta flex items-center gap-3">
-                  <span className="text-xs uppercase tracking-[0.2em] font-medium opacity-40 group-hover:opacity-100 group-hover:text-accent transition-all duration-300">
+                <div className="project-cta flex items-center gap-3 pt-6 border-t border-paper/10">
+                  <span className="text-xs uppercase tracking-[0.25em] font-mono font-medium text-paper/50 group-hover:text-accent transition-colors duration-300">
                     {p.caseStudy ? 'View case study' : 'View project'}
                   </span>
-                  <span className="text-sm opacity-40 group-hover:opacity-100 group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
+                  <span className="text-sm text-paper/50 group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
                 </div>
               </div>
 
-              {/* Media — real image, or a built-in mockup when no asset exists yet */}
-              <div className={`project-media w-full md:w-[60%] h-60 md:h-auto overflow-hidden relative ${p.mediaBg}`}>
+              {/* Media — hard divider, grayscale→color on hover */}
+              <div className={`project-media w-full md:w-[58%] h-60 md:h-auto overflow-hidden relative border-t md:border-t-0 md:border-l border-paper/25 ${p.mediaBg}`}>
                 {p.image ? (
                   <img
                     src={p.image}
-                    className="project-img w-full h-full object-cover origin-right grayscale group-hover:grayscale-0 transition-all duration-500"
+                    className="project-img w-full h-full object-cover origin-right grayscale contrast-[1.1] group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500"
                     alt={p.imageAlt}
                   />
                 ) : (

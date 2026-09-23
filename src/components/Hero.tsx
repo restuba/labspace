@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { hero } from '../data';
-import Logo from './Logo';
 
 interface Props {
   ready: boolean;
@@ -13,8 +12,7 @@ export default function Hero({ ready }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-
-  console.log('HERE');
+  const splitRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const section = sectionRef.current;
@@ -24,25 +22,28 @@ export default function Hero({ ready }: Props) {
     tl.from('.hero-title', {
       y: 80, opacity: 0, duration: 1.4, ease: 'power4.out',
     });
-    tl.to('.hero-line-v', { height: '100%', duration: 1.3, ease: 'power4.inOut' }, '-=0.9');
-    tl.to('.hero-line-h', { width: '100%', duration: 1.3, ease: 'power4.inOut' }, '-=1');
+    tl.to('.hero-grid-v', {
+      scaleY: 1, duration: 1.3, ease: 'power4.inOut', stagger: 0.08,
+    }, '-=1');
+    tl.to('.hero-grid-h', {
+      scaleX: 1, duration: 1.3, ease: 'power4.inOut', stagger: 0.08,
+    }, '-=1.2');
     tl.to('.hero-tagline', {
       opacity: 1, y: 0, duration: 1.1, ease: 'power3.out',
     }, '-=0.7');
     tl.to('.hero-meta', {
       opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
     }, '-=0.6');
+    tl.to('.hero-strip', {
+      opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+    }, '-=0.6');
     tl.to('.scroll-cue', { opacity: 1, duration: 0.7, ease: 'power2.out' }, '-=0.4');
-    tl.call(() => {
-      section.querySelectorAll<HTMLElement>('.hero-orb').forEach((orb) => orb.classList.add('is-visible'));
-      canvasRef.current?.classList.add('is-visible');
-    }, [], '-=0.9');
+    tl.call(() => canvasRef.current?.classList.add('is-visible'), [], '-=0.9');
 
-    // Scroll Fade Logic moved from App.tsx
+    // Scroll fade
     gsap.to('.hero-content', {
       y: -80,
       opacity: 0,
-      scale: 0.97,
       ease: 'none',
       scrollTrigger: {
         trigger: section, start: 'top top', end: 'bottom top', scrub: 1.5,
@@ -55,16 +56,9 @@ export default function Hero({ ready }: Props) {
         trigger: section, start: '60% top', end: 'bottom top', scrub: 1,
       },
     });
-    gsap.to('.hero-orb', {
-      scale: 1.3,
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: section, start: '40% top', end: 'bottom top', scrub: 1.2,
-      },
-    });
   }, { scope: sectionRef, dependencies: [ready] });
 
+  // Particle field — light dots/links over the ink background.
   useEffect(() => {
     const canvas = canvasRef.current;
     const section = sectionRef.current;
@@ -126,7 +120,7 @@ export default function Hero({ ready }: Props) {
         else if (p.y > rh) p.y = 0;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0,0,0,${p.o * 0.3})`;
+        ctx.fillStyle = `rgba(255,255,255,${p.o * 0.4})`;
         ctx.fill();
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
@@ -135,7 +129,7 @@ export default function Hero({ ready }: Props) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(0,0,0,${0.03 * (1 - distance / CONN)})`;
+            ctx.strokeStyle = `rgba(255,255,255,${0.05 * (1 - distance / CONN)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -174,21 +168,33 @@ export default function Hero({ ready }: Props) {
     };
   }, [ready]);
 
+  // Parallax on content + RGB-split driven by pointer velocity. The split
+  // blooms while the cursor moves fast and decays back to 0 when it settles —
+  // the "Awwwards move" without a WebGL dependency.
   useEffect(() => {
     const section = sectionRef.current;
     const content = contentRef.current;
+    const split = splitRef.current;
     if (!ready || !section || !content) return;
 
     let tx = 0;
     let ty = 0;
     let cx = 0;
     let cy = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let vel = 0; // smoothed pointer speed → chromatic split amount
     let rafId = 0;
 
     const onMove = (event: MouseEvent) => {
       const rect = section.getBoundingClientRect();
       tx = (event.clientX - rect.left - rect.width / 2) / rect.width;
       ty = (event.clientY - rect.top - rect.height / 2) / rect.height;
+      const dx = event.clientX - lastX;
+      const dy = event.clientY - lastY;
+      vel = Math.min(1, vel + Math.hypot(dx, dy) / 220);
+      lastX = event.clientX;
+      lastY = event.clientY;
     };
     const onLeave = () => {
       tx = 0;
@@ -197,10 +203,9 @@ export default function Hero({ ready }: Props) {
     const tick = () => {
       cx += (tx - cx) * 0.05;
       cy += (ty - cy) * 0.05;
+      vel *= 0.9; // decay to rest
       gsap.set(content, { x: cx * 14, y: cy * 10 });
-      section.querySelectorAll<HTMLElement>('.hero-orb').forEach((orb, i) => {
-        gsap.set(orb, { x: cx * (i + 1) * 18, y: cy * (i + 1) * 18 });
-      });
+      if (split) split.style.setProperty('--split', `${vel * 10}px`);
       rafId = requestAnimationFrame(tick);
     };
 
@@ -215,11 +220,13 @@ export default function Hero({ ready }: Props) {
     };
   }, [ready]);
 
+  const marqueeWords = ['FRONTEND', 'ENGINEER', 'WEB', 'CRAFT', 'INTERFACES', 'SYSTEMS'];
+
   return (
     <section
       id="hero"
       ref={sectionRef}
-      className="relative h-screen flex flex-col justify-end p-6 md:p-10 overflow-hidden"
+      className="hero-brutal dark-section relative h-screen flex flex-col justify-between overflow-hidden text-paper"
     >
       <canvas
         id="hero-particles"
@@ -227,61 +234,106 @@ export default function Hero({ ready }: Props) {
         className="absolute inset-0 w-full h-full pointer-events-none z-0"
       />
 
-      <div
-        className="hero-orb absolute rounded-full pointer-events-none z-0"
-        style={{
-          width: 'clamp(300px,40vw,600px)', height: 'clamp(300px,40vw,600px)', top: '-10%', left: '-5%', background: 'radial-gradient(circle, rgba(248,231,49,0.06), transparent 70%)',
-        }}
-      />
-      <div
-        className="hero-orb absolute rounded-full pointer-events-none z-0"
-        style={{
-          width: 'clamp(200px,30vw,450px)', height: 'clamp(200px,30vw,450px)', bottom: '10%', right: '-5%', background: 'radial-gradient(circle, rgba(248,231,49,0.04), transparent 70%)',
-        }}
-      />
-      <div
-        className="hero-orb absolute rounded-full pointer-events-none z-0"
-        style={{
-          width: 'clamp(150px,20vw,300px)', height: 'clamp(150px,20vw,300px)', top: '40%', left: '50%', background: 'radial-gradient(circle, rgba(26,26,26,0.04), transparent 70%)',
-        }}
-      />
+      {/* ── Brutalist mono grid: 4 vertical rails + 2 horizontal rules ── */}
+      <div className="absolute inset-0 z-[1] pointer-events-none">
+        {[20, 40, 60, 80].map((left) => (
+          <div
+            key={left}
+            className="hero-grid-v hero-grid-line absolute top-0 bottom-0 w-px origin-top"
+            style={{ left: `${left}%`, transform: 'scaleY(0)' }}
+          />
+        ))}
+        {[24, 76].map((top) => (
+          <div
+            key={top}
+            className="hero-grid-h hero-grid-line absolute left-0 right-0 h-px origin-left"
+            style={{ top: `${top}%`, transform: 'scaleX(0)' }}
+          />
+        ))}
+      </div>
 
-      <div className="hero-line-v absolute top-0 left-1/2 w-px h-0 bg-black/10 z-[1]" />
-      <div className="hero-line-h absolute bottom-[120px] left-0 w-0 h-px bg-black/10 z-[1]" />
+      {/* ── Top meta row ── */}
+      <div className="relative z-[2] flex items-center justify-between px-6 md:px-10 pt-24 md:pt-28">
+        <span className="eyebrow text-accent">[ 01 — Portfolio ]</span>
+        <span className="eyebrow opacity-50">
+          {hero.title}
+          {' '}
+          © 2025
+        </span>
+      </div>
 
-      <div ref={contentRef} className="hero-content relative z-[2] flex flex-col md:flex-row gap-8 md:gap-0 mb-[120px]">
-        <div className="md:w-1/2 flex items-end">
-          <div>
-            <Logo size={44} className="mb-4" />
-            <h1 className="hero-title text-[12vw] md:text-[8vw] font-serif font-semibold leading-[0.9] tracking-tight">
-              {hero.title}
-            </h1>
-          </div>
-        </div>
-        <div className="md:w-1/2 flex flex-col justify-end md:pl-12">
-          <p className="hero-tagline text-lg md:text-xl font-light opacity-0 mb-6 max-w-md" style={{ transform: 'translateY(30px)' }}>
+      {/* ── Main content: full-width title, meta row beneath ──
+           The title is intentionally huge, so it owns the full width and the
+           tagline/meta sit BELOW it — a side column would get pushed off-screen
+           by a word this wide. */}
+      <div
+        ref={contentRef}
+        className="hero-content relative z-[2] px-6 md:px-10"
+      >
+        <p className="eyebrow opacity-50 mb-4 md:mb-6">
+          Frontend Engineer / Indonesia
+        </p>
+        <h1
+          ref={splitRef}
+          className="hero-title hero-split display font-semibold uppercase whitespace-nowrap"
+          style={{ fontSize: 'clamp(3rem, 15vw, 16rem)' }}
+        >
+          <span className="hero-split-layer hero-split-r" aria-hidden="true">{hero.title}</span>
+          <span className="hero-split-layer hero-split-b" aria-hidden="true">{hero.title}</span>
+          <span className="relative">{hero.title}</span>
+        </h1>
+
+        <div className="mt-8 md:mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8 border-t border-white/10 pt-6">
+          <p
+            className="hero-tagline text-base md:text-lg font-light opacity-0 text-paper/70 max-w-md"
+            style={{ transform: 'translateY(30px)' }}
+          >
             {hero.tagline}
           </p>
-          <div className="flex gap-12 text-xs uppercase tracking-widest opacity-0 hero-meta" style={{ transform: 'translateY(20px)' }}>
+          <div
+            className="hero-meta flex gap-10 eyebrow opacity-0 shrink-0"
+            style={{ transform: 'translateY(20px)' }}
+          >
             {hero.meta.map((item) => (
               <div key={item.label}>
-                <span className="block opacity-40 mb-1">{item.label}</span>
-                <span className="font-medium">{item.value}</span>
+                <span className="block opacity-40 mb-1.5">{item.label}</span>
+                <span className="font-medium text-accent">{item.value}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
 
+      {/* ── Bottom marquee strip ── */}
+      <div
+        className="hero-strip relative z-[2] border-t border-white/10 overflow-hidden opacity-0"
+        style={{ transform: 'translateY(20px)' }}
+      >
+        <div className="hero-marquee py-4">
+          {Array.from({ length: 2 }).map((_, dup) => (
+
+            <div key={dup} className="flex items-center shrink-0" aria-hidden={dup === 1}>
+              {marqueeWords.map((word) => (
+                <span key={word} className="flex items-center">
+                  <span className="display font-semibold uppercase text-xl md:text-3xl px-6">
+                    {word}
+                  </span>
+                  <span className="text-accent text-lg">✳</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div
         id="scroll-indicator"
-        className="scroll-cue absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-0 z-[2]"
+        className="scroll-cue absolute bottom-24 right-6 md:right-10 flex flex-col items-center gap-3 opacity-0 z-[3]"
       >
-        <span className="text-[11px] uppercase tracking-[0.3em] font-medium">Scroll</span>
-        <div className="scroll-cue-line w-px h-10 bg-primary/20 relative overflow-hidden rounded-full">
+        <span className="eyebrow">Scroll</span>
+        <div className="scroll-cue-line w-px h-10 bg-white/20 relative overflow-hidden rounded-full">
           <div className="scroll-line-anim absolute inset-x-0 top-0 h-full bg-accent rounded-full" />
         </div>
-        <div className="w-2 h-2 rounded-full bg-accent animate-ping opacity-60" />
       </div>
     </section>
   );

@@ -257,27 +257,27 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="modal-panel absolute inset-0 bg-primary text-bg overflow-y-auto overflow-x-hidden outline-none"
+        className="modal-panel absolute inset-0 bg-ink text-paper overflow-y-auto overflow-x-hidden outline-none"
       >
         {/* Sticky chrome: label + title + read progress */}
         <div
           ref={chromeRef}
-          className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 md:px-12 lg:px-20 h-16 bg-primary/70 backdrop-blur-xl border-b border-white/[0.06]"
+          className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 md:px-12 lg:px-20 h-16 bg-ink/70 backdrop-blur-xl border-b border-paper/10"
         >
           <div className="flex items-baseline gap-3 min-w-0">
-            <span className="font-serif text-lg font-semibold tracking-tight truncate">{caseStudy.title}</span>
-            <span className="hidden sm:inline text-[10px] uppercase tracking-[0.3em] text-bg/35">{caseStudy.label}</span>
+            <span className="display text-lg font-semibold uppercase tracking-tight truncate">{caseStudy.title}</span>
+            <span className="hidden sm:inline eyebrow text-paper/35">{caseStudy.label}</span>
           </div>
           <button
             type="button"
             onClick={() => close.current()}
-            className="modal-close shrink-0 w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-bg/70 transition-all duration-300 hover:text-primary hover:bg-bg hover:border-bg"
+            className="modal-close shrink-0 w-10 h-10 border border-paper/15 flex items-center justify-center text-paper/70 transition-all duration-300 hover:text-ink hover:bg-accent hover:border-accent"
             aria-label="Close case study"
           >
             <span className="text-base leading-none">✕</span>
           </button>
           {/* Read-progress bar pinned to the bottom edge of the chrome */}
-          <div className="absolute left-0 bottom-0 h-px w-full bg-white/[0.06]">
+          <div className="absolute left-0 bottom-0 h-px w-full bg-paper/[0.08]">
             <div ref={progressRef} className="h-full bg-accent origin-left" style={{ transform: 'scaleX(0)' }} />
           </div>
         </div>
@@ -288,42 +288,47 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
             {/* Ambient accent glow behind the hero */}
             <div
               className="pointer-events-none absolute -top-24 -left-32 w-[36rem] h-[36rem] rounded-full opacity-60"
-              style={{ background: 'radial-gradient(circle, rgba(248,231,49,0.08), transparent 65%)' }}
+              style={{ background: 'radial-gradient(circle, rgba(var(--accent-rgb), 0.08), transparent 65%)' }}
               aria-hidden="true"
             />
             <div className="relative">
               <div className="flex items-center gap-4 mb-8" data-modal-item>
-                <span className="w-10 h-px bg-accent/60" />
-                <span className="text-xs uppercase tracking-[0.3em] font-medium text-bg/50">
+                <span className="w-10 h-px bg-accent" />
+                <span className="eyebrow text-paper/50">
+                  [
+                  {' '}
+                  {caseStudy.index}
+                  {' '}
+                  —
+                  {' '}
                   {caseStudy.label}
+                  {' '}
+                  ]
                 </span>
               </div>
-              <h2 className="text-5xl md:text-7xl font-serif font-semibold tracking-tight leading-[0.92] mb-6" data-modal-item>
+              <h2 className="display display-tight text-6xl md:text-8xl font-semibold uppercase mb-6" data-modal-item>
                 {caseStudy.title}
               </h2>
-              <p className="text-xl md:text-2xl font-light leading-snug text-bg/80 mb-10 max-w-md" data-modal-item>
+              <p className="text-xl md:text-2xl font-light leading-snug text-paper/80 mb-10 max-w-md" data-modal-item>
                 {caseStudy.tagline}
               </p>
-              <div className="flex flex-wrap items-end gap-6" data-modal-item>
+              <div className="flex flex-wrap items-center gap-6" data-modal-item>
                 <a
                   href={caseStudy.liveHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cta-btn group text-bg"
+                  className="group inline-flex items-center gap-4 bg-accent text-ink px-8 py-4 font-mono font-semibold uppercase tracking-widest text-sm hover:bg-paper transition-colors duration-300"
                 >
-                  <span className="relative overflow-hidden inline-block h-[1.2em]">
-                    <span className="block transition-transform duration-500 group-hover:-translate-y-full">Visit live</span>
-                    <span className="block absolute top-full left-0 transition-transform duration-500 group-hover:-translate-y-full text-accent">Visit live</span>
-                  </span>
-                  <span className="inline-block transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:-rotate-45">↗</span>
+                  <span>Visit live</span>
+                  <span className="inline-block transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
                 </a>
                 <a
                   href={caseStudy.codeHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm uppercase tracking-[0.2em] font-medium text-bg/40 hover:text-bg pb-1 transition-colors duration-300"
+                  className="eyebrow text-paper/40 hover:text-accent pb-1 transition-colors duration-300"
                 >
-                  View code
+                  View code ↗
                 </a>
               </div>
             </div>
@@ -335,46 +340,46 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
 
           {/* Architecture */}
           <div className="flex items-center gap-4 mb-8" data-modal-item>
-            <span className="text-xs uppercase tracking-[0.3em] font-medium text-bg/40">Architecture</span>
-            <span className="flex-1 h-px bg-white/10" />
+            <span className="eyebrow text-paper/40">[ Architecture ]</span>
+            <span className="flex-1 h-px bg-paper/10" />
           </div>
-          <h3 className="text-3xl md:text-5xl font-serif font-semibold tracking-tight leading-[1.05] mb-12 md:mb-16 max-w-2xl" data-modal-item>
+          <h3 className="display text-4xl md:text-6xl font-semibold uppercase leading-[1] mb-12 md:mb-16 max-w-3xl" data-modal-item>
             Not just a UI —
             {' '}
-            <em className="text-accent">an architecture.</em>
+            <em className="text-accent not-italic">an architecture.</em>
           </h3>
-          <div className="grid md:grid-cols-3 gap-px bg-white/[0.08] rounded-2xl overflow-hidden mb-28 md:mb-40">
+          <div className="grid md:grid-cols-3 border-t border-l border-paper/15 mb-28 md:mb-40">
             {caseStudy.architecture.map((item, i) => (
-              <div key={item.index} className="arch-card group relative bg-primary p-8 md:p-10 flex flex-col overflow-hidden" data-modal-item>
-                <span className="absolute top-6 right-8 font-serif text-6xl font-semibold text-white/[0.04] group-hover:text-accent/10 transition-colors duration-500 select-none">
+              <div key={item.index} className="arch-card group relative bg-ink p-8 md:p-10 flex flex-col overflow-hidden border-b border-r border-paper/15 hover:bg-paper hover:text-ink transition-colors duration-300" data-modal-item>
+                <span className="absolute top-6 right-8 display text-7xl font-semibold text-paper/[0.05] group-hover:text-ink/[0.06] transition-colors duration-500 select-none">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="text-xs font-mono text-accent mb-6">{item.index}</span>
-                <h4 className="text-xl md:text-2xl font-serif font-semibold mb-4 leading-tight">
+                <h4 className="display text-xl md:text-2xl font-semibold uppercase mb-4 leading-tight">
                   {item.title}
                 </h4>
-                <p className="text-sm md:text-[15px] text-bg/50 leading-relaxed">{item.body}</p>
+                <p className="text-sm md:text-[15px] opacity-50 leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
 
           {/* Tech stack */}
           <div className="flex items-center gap-4 mb-10" data-modal-item>
-            <span className="text-xs uppercase tracking-[0.3em] font-medium text-bg/40">Stack</span>
-            <span className="flex-1 h-px bg-white/10" />
+            <span className="eyebrow text-paper/40">[ Stack ]</span>
+            <span className="flex-1 h-px bg-paper/10" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {caseStudy.stack.map((group) => (
-              <div key={group.group} className="pt-5 border-t border-white/10" data-modal-item>
+              <div key={group.group} className="pt-5 border-t border-paper/15" data-modal-item>
                 <div className="flex items-center gap-3 mb-5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  <span className="text-xs uppercase tracking-[0.2em] font-medium text-bg/40">
+                  <span className="w-2 h-2 bg-accent" />
+                  <span className="eyebrow text-paper/40">
                     {group.group}
                   </span>
                 </div>
                 <ul className="space-y-2.5">
                   {group.items.map((item) => (
-                    <li key={item} className="text-sm text-bg/70">{item}</li>
+                    <li key={item} className="text-sm font-mono text-paper/70">{item}</li>
                   ))}
                 </ul>
               </div>

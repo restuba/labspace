@@ -23,7 +23,7 @@ export default function Logo({ size = 28, className = '' }: LogoProps) {
         strokeWidth="2"
         strokeLinejoin="round"
       />
-      <circle cx="14" cy="24" r="3.5" fill="#F8E731" />
+      <circle cx="14" cy="24" r="3.5" fill="#C6F24E" />
     </svg>
   );
 }

@@ -64,11 +64,11 @@ export default function Story() {
   };
 
   return (
-    <section id="story" ref={wrapperRef} className="story-wrapper relative bg-bg py-32 md:py-0">
+    <section id="story" ref={wrapperRef} className="story-wrapper relative bg-paper text-primary py-32 md:py-0">
       <div className="story-sticky sticky top-0 min-h-screen w-full flex flex-col md:flex-row items-stretch px-6 md:px-10">
-        {/* Desktop image — height animated by GSAP from 0 → 80vh */}
-        <div className="hidden md:flex w-full md:w-[45%] items-center py-20">
-          <div ref={imageWrapRef} className="story-image-wrap w-full h-0 rounded-2xl overflow-hidden">
+        {/* Desktop image — height animated by GSAP from 0 → 80vh, hard border */}
+        <div className="hidden md:flex w-full md:w-[42%] items-center py-20">
+          <div ref={imageWrapRef} className="story-image-wrap w-full h-0 overflow-hidden border border-primary/80 grayscale">
             <img
               src={story.image}
               className="w-full h-[80vh] object-cover"
@@ -77,21 +77,27 @@ export default function Story() {
           </div>
         </div>
 
-        {/* Text */}
-        <div className="w-full md:w-[55%] flex flex-col justify-center md:pl-16 py-20">
-          <span className="reveal-line inline-block text-xs uppercase tracking-[0.3em] font-medium opacity-40 mb-8" data-reveal>
-            {story.label}
-          </span>
-          <h2 className="text-4xl md:text-[4vw] font-serif font-semibold leading-[1.1] tracking-tight mb-8">
+        {/* Text — asymmetric, pushed off the image */}
+        <div className="w-full md:w-[58%] flex flex-col justify-center md:pl-16 py-20">
+          <div className="flex items-center justify-between border-b border-primary/15 pb-5 mb-10">
+            <span className="reveal-line eyebrow inline-block" data-reveal>
+              [ 04 —
+              {story.label}
+              {' '}
+              ]
+            </span>
+            <span className="eyebrow opacity-30 hidden md:inline">EST.</span>
+          </div>
+          <h2 className="display display-tight text-5xl md:text-[5.5vw] font-semibold uppercase mb-8">
             {story.titleLines.map(renderLine)}
           </h2>
 
           {/* Mobile image */}
-          <div className="md:hidden w-full h-[300px] rounded-xl overflow-hidden mb-8 img-reveal">
+          <div className="md:hidden w-full h-[300px] overflow-hidden mb-8 img-reveal border border-primary/80 grayscale">
             <img src={story.image} className="w-full h-full object-cover" alt={story.imageAlt} />
           </div>
 
-          <p className="reveal-line text-base md:text-lg opacity-60 leading-relaxed max-w-lg" data-reveal>
+          <p className="reveal-line text-base md:text-lg font-mono opacity-60 leading-relaxed max-w-lg border-l-2 border-accent pl-6" data-reveal>
             {story.body}
           </p>
         </div>

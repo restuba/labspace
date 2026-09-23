@@ -37,50 +37,51 @@ export default function Services() {
   }, { scope: wrapperRef });
 
   return (
-    <section id="services" ref={wrapperRef} className="services-wrapper relative bg-primary">
-      <div className="services-sticky sticky top-0 h-screen w-full flex flex-col justify-center p-4 md:p-8">
-        <div className="flex items-center gap-4 mb-6 md:mb-8">
-          <div className="section-line-svc w-0 h-px bg-white/20" />
-          <span className="text-xs uppercase tracking-[0.3em] font-medium text-bg/50">Services</span>
+    <section id="services" ref={wrapperRef} className="services-wrapper relative bg-ink">
+      <div className="services-sticky sticky top-0 h-screen w-full flex flex-col justify-center px-6 md:px-10 py-8">
+        <div className="flex items-center justify-between border-b border-paper/15 pb-5 mb-6 md:mb-8">
+          <span className="eyebrow text-paper">[ 03 — Services ]</span>
+          <span className="eyebrow text-accent hidden md:inline">Capabilities</span>
         </div>
 
-        <div className="services-list flex flex-col md:flex-row w-full flex-1 max-h-[70vh] gap-3">
+        <div className="services-list flex flex-col md:flex-row w-full flex-1 max-h-[68vh] border-t border-l border-paper/20">
           {services.map((svc) => (
             <div
               key={svc.title}
-              className="service-panel bg-bg rounded-xl md:rounded-2xl p-5 md:p-7 flex flex-col justify-between overflow-hidden relative cursor-pointer group"
+              className="service-panel bg-ink text-paper border-b border-r border-paper/20 p-5 md:p-7 flex flex-col justify-between overflow-hidden relative cursor-pointer group hover:bg-paper hover:text-ink transition-colors duration-300"
             >
               <div>
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl md:text-2xl font-serif font-semibold whitespace-nowrap group-hover:text-accent transition-colors duration-300">
-                    {svc.title}
-                  </h3>
-                  <span className="text-[11px] font-medium opacity-30 mt-1">{svc.index}</span>
+                <div className="flex justify-between items-start mb-6">
+                  <span className="display text-5xl md:text-6xl font-semibold opacity-15 leading-none">{svc.index.replace(/[()]/g, '')}</span>
                 </div>
-                <div className="service-line w-full h-px bg-black/8 mb-4" />
+                <h3 className="display text-2xl md:text-3xl font-semibold uppercase whitespace-nowrap group-hover:text-accent transition-colors duration-300 mb-4">
+                  {svc.title}
+                </h3>
+                <div className="service-line w-full h-px bg-current opacity-15 mb-4" />
               </div>
               <div className="service-desc">
-                <ul className="text-[13px] opacity-60 leading-relaxed space-y-1.5">
+                <ul className="text-[13px] font-mono opacity-60 leading-relaxed space-y-1.5">
                   {svc.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </div>
             </div>
           ))}
 
-          {/* All Services panel */}
-          <div className="service-panel service-panel-last bg-muted/10 rounded-xl md:rounded-2xl p-5 md:p-7 flex flex-col justify-between overflow-hidden relative">
+          {/* All Services panel — full lime block */}
+          <div className="service-panel service-panel-last bg-accent text-ink border-b border-r border-paper/20 p-5 md:p-7 flex flex-col justify-between overflow-hidden relative">
             <div>
-              <div className="flex justify-between items-start mb-2">
-                <h3 className="text-xl md:text-2xl font-serif font-semibold whitespace-nowrap text-accent">All Services</h3>
-                <span className="text-accent mt-1">→</span>
+              <div className="flex justify-between items-start mb-6">
+                <span className="display text-5xl md:text-6xl font-semibold opacity-20 leading-none">✳</span>
+                <span className="text-2xl">↗</span>
               </div>
-              <div className="w-full h-px bg-accent/15 mb-4" />
+              <h3 className="display text-2xl md:text-3xl font-semibold uppercase whitespace-nowrap">All Services</h3>
+              <div className="w-full h-px bg-ink/20 my-4" />
             </div>
             <div className="service-desc">
-              <p className="text-[13px] opacity-60 text-bg leading-relaxed mb-6">Full range of capabilities.</p>
+              <p className="text-[13px] font-mono leading-relaxed mb-6 opacity-70">Full range of capabilities.</p>
               <button
                 type="button"
-                className="px-6 py-3 bg-accent text-white rounded-full text-[13px] font-medium hover:bg-accent/90 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300"
+                className="px-6 py-3 bg-ink text-accent text-[13px] font-mono font-semibold uppercase tracking-widest hover:bg-ink/90 active:scale-[0.98] transition-all duration-300"
               >
                 Explore All →
               </button>

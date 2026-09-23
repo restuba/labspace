@@ -4,12 +4,21 @@
   --color-primary: #000000;
   --color-bg: #FFFFFF;
   --color-secondary: #1A1A1A;
-  --color-accent: #F8E731;
+  /* Brutalist-lux palette: electric lime accent + pure ink for dark sections. */
+  --color-accent: #C6F24E;
+  --color-ink: #0A0A0A;
+  --color-paper: #F2F0EB;
   --color-muted: #94949C;
 
-  --font-serif: "Sora", system-ui, sans-serif;
+  /* Fraunces — a display serif with real character (optical sizing + soft axis)
+     for the editorial voice; JetBrains Mono for the brutalist labels. */
+  --font-serif: "Fraunces", "Times New Roman", serif;
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
+
+/* Accent as an rgb triple so glows/gradients can share the one source of truth. */
+:root { --accent-rgb: 198, 242, 78; }
 
 /* ── Header dark mode (toggled by scroll in App.tsx) ── */
 .header-dark .header-bg { background: rgba(0,0,0,0.94) !important; border-color: rgba(255,255,255,0.06) !important; }
@@ -28,7 +37,7 @@ html.lenis body { height: auto; }
 *::before,
 *::after { box-sizing: border-box; }
 
-::selection { background: #F8E731; color: #000000; }
+::selection { background: #C6F24E; color: #000000; }
 
 /* ponytail: use overflow-clip not overflow-hidden — hidden creates a scroll
    container on html/body which breaks position:sticky in Chrome/Safari. clip
@@ -75,7 +84,7 @@ body { margin: 0; overflow-x: clip; }
 /* ── Project cards ── */
 .project-card {
   will-change: clip-path, transform;
-  clip-path: inset(0 0 0 0 round 16px);
+  clip-path: inset(0 0 0 0);
   transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .project-img {
@@ -138,7 +147,7 @@ body { margin: 0; overflow-x: clip; }
   align-items: center;
   gap: 1rem;
 }
-.cta-btn:hover { border-color: #F8E731; color: #000000; }
+.cta-btn:hover { border-color: #C6F24E; color: #C6F24E; }
 .cta-glow { transition: opacity 1.5s ease; }
 
 /* ── Tatalaku mockup caret ── */
@@ -167,6 +176,60 @@ body { margin: 0; overflow-x: clip; }
 /* ponytail: heavy backdrop blur + a full-screen clip-path reveal can jank
    low-end GPUs; drop the ambient glow and soften shadows if profiling shows
    dropped frames. */
+
+/* ── Brutalist-lux display type ────────────────────────────────────────────
+   Fraunces at its high optical size gets dramatic thick/thin contrast — the
+   editorial "voice". Applied to oversized headings via .display. */
+.display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+}
+.display-tight { line-height: 0.82; letter-spacing: -0.03em; }
+
+/* Mono eyebrow label used across sections: [ 01 — LABEL ] */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 500;
+}
+
+/* Section marquee (reused by Expertise + others). */
+.brutal-marquee { display: flex; width: max-content; will-change: transform; animation: heroMarquee 28s linear infinite; }
+
+/* ── Brutalist-lux Hero ──────────────────────────────────────────────────── */
+.hero-brutal { background: var(--color-ink); }
+
+/* Mono grid lines — a real column/row system, not a single cross. */
+.hero-grid-line { background: rgba(255, 255, 255, 0.06); }
+
+/* RGB-split / chromatic aberration on the display title. Two clones of the
+   text are offset in opposite directions and tinted; --split is driven from
+   JS off pointer velocity, so the aberration only blooms while you move. */
+.hero-split { position: relative; display: inline-block; }
+.hero-split > .hero-split-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0.55;
+}
+.hero-split > .hero-split-r { color: #ff0040; transform: translate3d(calc(var(--split, 0px) * -1), 0, 0); mix-blend-mode: screen; }
+.hero-split > .hero-split-b { color: #00e5ff; transform: translate3d(var(--split, 0px), 0, 0); mix-blend-mode: screen; }
+
+/* Brutalist marquee strip. Duration is scroll-velocity-nudged via --marquee-x
+   but has a baseline drift so it never fully stops. */
+.hero-marquee { display: flex; width: max-content; will-change: transform; animation: heroMarquee 32s linear infinite; }
+@keyframes heroMarquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-split > .hero-split-layer { display: none; }
+  .hero-marquee { animation: none; }
+}
 
 /* ── Grain/noise overlay ── */
 .grain-overlay {
