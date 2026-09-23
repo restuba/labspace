@@ -154,7 +154,7 @@ export default function Projects() {
         <div className="w-full flex items-end justify-between mb-4 border-b border-paper/15 pb-4">
           <div className="flex items-center gap-4">
             <span className="text-accent">✳</span>
-            <h2 className="eyebrow">[ 01 — Selected Work ]</h2>
+            <h2 className="eyebrow">[ Experiments ]</h2>
           </div>
           <div className="project-counter flex items-baseline gap-1.5 font-mono">
             <span ref={counterRef} className="counter-current display text-4xl md:text-6xl font-bold leading-none tabular-nums text-accent">01</span>
@@ -208,7 +208,7 @@ export default function Projects() {
                 </div>
                 <div className="project-cta flex items-center gap-3 pt-6 border-t border-paper/10">
                   <span className="text-xs uppercase tracking-[0.25em] font-mono font-medium text-paper/70 group-hover:text-accent transition-colors duration-300">
-                    {p.caseStudy ? 'View case study' : 'View project'}
+                    {p.caseStudy ? 'Read teardown' : 'Visit build'}
                   </span>
                   <span className="text-sm text-paper/70 group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
                 </div>

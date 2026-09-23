@@ -40,8 +40,8 @@ export default function Services() {
     <section id="services" ref={wrapperRef} className="services-wrapper relative bg-ink">
       <div className="services-sticky sticky top-0 h-screen w-full flex flex-col justify-center px-6 md:px-10 py-8">
         <div className="flex items-center justify-between border-b border-paper/15 pb-5 mb-6 md:mb-8">
-          <span className="eyebrow text-paper">[ 03 — Services ]</span>
-          <span className="eyebrow text-accent hidden md:inline">Capabilities</span>
+          <span className="eyebrow text-paper">[ Toolkit ]</span>
+          <span className="eyebrow text-accent hidden md:inline">What it&apos;s built with</span>
         </div>
 
         <div className="services-list flex flex-col md:flex-row w-full flex-1 max-h-[68vh] border-t border-l border-paper/20">
@@ -74,17 +74,17 @@ export default function Services() {
                 <span className="display text-5xl md:text-6xl font-semibold opacity-20 leading-none">✳</span>
                 <span className="text-2xl">↗</span>
               </div>
-              <h3 className="display text-2xl md:text-3xl font-semibold uppercase whitespace-nowrap">All Services</h3>
+              <h3 className="display text-2xl md:text-3xl font-semibold uppercase whitespace-nowrap">Always adding</h3>
               <div className="w-full h-px bg-ink/20 my-4" />
             </div>
             <div className="service-desc">
-              <p className="text-[13px] font-mono leading-relaxed mb-6 opacity-70">Full range of capabilities.</p>
+              <p className="text-[13px] font-mono leading-relaxed mb-6 opacity-70">The kit grows with every experiment.</p>
               <button
                 type="button"
                 className="px-6 py-3 bg-ink text-accent text-[13px] font-mono font-semibold uppercase tracking-widest hover:bg-ink/90 active:scale-[0.98] transition-all duration-300"
-                data-cursor="Explore"
+                data-cursor="View"
               >
-                Explore All →
+                See the stack →
               </button>
             </div>
           </div>

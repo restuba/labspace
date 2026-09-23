@@ -76,7 +76,7 @@ export default function Footer() {
           {' '}
           {footer.personal.name}
         </span>
-        <span className="eyebrow opacity-40">Built with obsessive attention to detail</span>
+        <span className="eyebrow opacity-40">A personal playground — always half-finished</span>
       </div>
     </footer>
   );

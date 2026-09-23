@@ -11,20 +11,20 @@ export const site = {
 
 export const hero = {
   title: 'labspace',
-  tagline: 'Frontend engineer crafting web experiences — from patient-facing apps to internal tools, shipping reliable solutions across platforms.',
+  tagline: 'A playground for ideas — where they get built, broken, and rebuilt. Experiments in interface, motion, and architecture.',
   meta: [
-    { label: 'Based in', value: 'Indonesia' },
-    { label: 'Focus', value: 'Frontend' },
+    { label: 'Type', value: 'Playground' },
+    { label: 'Field', value: 'Open-ended' },
   ],
 };
 
 export const about = {
-  label: 'About',
+  label: 'Manifesto',
   lines: [
-    'I build things for the web — from',
-    'patient-facing apps to internal tools,',
-    'delivering reliable and maintainable',
-    'solutions across platforms.',
+    'A space for experiments — not',
+    'a résumé. Things get built here to',
+    'learn how they break, then rebuilt',
+    'until they hold.',
   ],
 };
 
@@ -88,7 +88,7 @@ export const projects = [
 ];
 
 export const tatalaku = {
-  label: 'Case Study',
+  label: 'Teardown',
   index: '01',
   title: 'Tatalaku',
   tagline: 'A Notion-like workspace where every paragraph, heading, and list is a block you can rearrange.',
@@ -129,8 +129,8 @@ export const caseStudies: Record<string, CaseStudy> = {
 };
 
 export const expertiseHeading = {
-  label: 'What I do',
-  lines: ['Build, migrate,', 'and ship — across', 'platforms.'],
+  label: 'Toolkit',
+  lines: ['Build, break,', 'and rebuild — until', 'it holds.'],
 };
 
 export const services = [
@@ -157,17 +157,17 @@ export const services = [
 ];
 
 export const story = {
-  label: 'My Story',
-  titleLines: ['Building &', 'shipping since', 'em:2019.'],
-  body: 'Started as an intern, grew into handling app migrations, legacy rewrites, and cross-platform development. I focus on delivering reliable solutions — whether it\'s a patient-facing web app, a desktop kiosk, or an internal tool used across hospital branches.',
+  label: 'Notes',
+  titleLines: ['Tinkering', 'with things since', 'em:2019.'],
+  body: 'This is where techniques get tested before they earn their place in real work — animation, architecture, editor internals, cross-platform builds. Some experiments ship. Most just teach a lesson and get archived. All of them start here.',
   image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop',
   imageAlt: 'Workspace',
 };
 
 export const cta = {
-  line1: ["Let's build", 'something'],
-  scrambleWords: ['cool', 'bold', 'fresh', 'wild', 'great'],
-  ctaLabel: 'Say hello',
+  line1: ['Got an', 'idea worth'],
+  scrambleWords: ['breaking', 'testing', 'building', 'trying', 'shipping'],
+  ctaLabel: 'Start a thread',
   ctaHref: 'mailto:resbayuaji@gmail.com',
 };
 

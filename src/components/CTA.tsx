@@ -102,7 +102,7 @@ export default function CTA() {
 
       <div className="flex items-center justify-between border-b border-paper/15 pb-5 mb-14 md:mb-20 relative z-10">
         <span className="eyebrow">[ 05 — Contact ]</span>
-        <span className="eyebrow text-accent hidden md:inline">Available for work</span>
+        <span className="eyebrow text-accent hidden md:inline">Open to ideas</span>
       </div>
 
       <div className="relative z-10">

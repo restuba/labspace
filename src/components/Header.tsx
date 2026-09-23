@@ -3,9 +3,9 @@ import Logo from './Logo';
 import { getLenis } from '../hooks/useScrollReady';
 
 const nav = [
-  { label: 'Work', href: '#projects' },
-  { label: 'Skills', href: '#services' },
-  { label: 'About', href: '#story' },
+  { label: 'Experiments', href: '#projects' },
+  { label: 'Toolkit', href: '#services' },
+  { label: 'Notes', href: '#story' },
   { label: 'Contact', href: '#cta' },
 ];
 

@@ -222,7 +222,7 @@ export default function Hero({ ready }: Props) {
     };
   }, [ready]);
 
-  const marqueeWords = ['FRONTEND', 'ENGINEER', 'WEB', 'CRAFT', 'INTERFACES', 'SYSTEMS'];
+  const marqueeWords = ['BUILD', 'BREAK', 'REBUILD', 'EXPERIMENT', 'TINKER', 'SHIP'];
 
   return (
     <section
@@ -256,7 +256,7 @@ export default function Hero({ ready }: Props) {
 
       {/* ── Top meta row ── */}
       <div className="relative z-[2] flex items-center justify-between px-6 md:px-10 pt-24 md:pt-28">
-        <span className="eyebrow text-accent">[ 01 — Portfolio ]</span>
+        <span className="eyebrow text-accent">[ A playground ]</span>
         <span className="eyebrow opacity-50">
           {hero.title}
           {' '}
@@ -273,7 +273,7 @@ export default function Hero({ ready }: Props) {
         className="hero-content relative z-[2] px-6 md:px-10"
       >
         <p className="eyebrow opacity-50 mb-4 md:mb-6">
-          Frontend Engineer / Indonesia
+          Experiments in code / Indonesia
         </p>
         <h1
           ref={splitRef}
