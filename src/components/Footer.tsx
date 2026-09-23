@@ -50,7 +50,7 @@ export default function Footer() {
           <ul className="flex flex-col gap-1.5 text-sm">
             {footer.social.map((item) => (
               <li key={item.label}>
-                <a href={item.href} target="_blank" rel="noopener noreferrer" className="footer-link text-paper" data-magnetic="0.2">
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className="footer-link text-paper" data-magnetic="0.2" data-cursor="Visit ↗">
                   {item.label}
                   {' '}
                   ↗

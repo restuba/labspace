@@ -271,6 +271,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
           <button
             type="button"
             onClick={() => close.current()}
+            data-cursor="Close"
             className="modal-close shrink-0 w-10 h-10 border border-paper/15 flex items-center justify-center text-paper/70 transition-all duration-300 hover:text-ink hover:bg-accent hover:border-accent"
             aria-label="Close case study"
           >

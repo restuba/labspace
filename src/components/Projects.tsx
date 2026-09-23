@@ -177,6 +177,7 @@ export default function Projects() {
               target={p.caseStudy ? undefined : '_blank'}
               rel={p.caseStudy ? undefined : 'noopener noreferrer'}
               onClick={(e) => openCaseStudy(e, p.caseStudy)}
+              data-cursor={p.caseStudy ? 'Read ↗' : 'View ↗'}
               className="project-card absolute inset-0 flex flex-col md:flex-row overflow-hidden cursor-pointer group"
               style={{ zIndex: (projects.length - i) * 10 }}
             >

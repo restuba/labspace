@@ -82,6 +82,7 @@ export default function Services() {
               <button
                 type="button"
                 className="px-6 py-3 bg-ink text-accent text-[13px] font-mono font-semibold uppercase tracking-widest hover:bg-ink/90 active:scale-[0.98] transition-all duration-300"
+                data-cursor="Explore"
               >
                 Explore All →
               </button>
