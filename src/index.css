@@ -92,6 +92,17 @@ body { margin: 0; overflow-x: clip; }
   transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .project-card:hover .project-img { transform: scale(1.04); }
+
+/* Lime duotone on project imagery — processed at rest, true colour on hover.
+   Filter is defined once in App.tsx (#duotone-lime). */
+.duotone-lime {
+  filter: url(#duotone-lime);
+  transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.project-card:hover .duotone-lime { filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .duotone-lime { transition: none; }
+}
 .project-progress { will-change: width; transition: width 0.1s linear; }
 .counter-current { display: inline-block; will-change: transform, opacity; }
 

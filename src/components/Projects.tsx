@@ -219,7 +219,7 @@ export default function Projects() {
                 {p.image ? (
                   <img
                     src={p.image}
-                    className="project-img w-full h-full object-cover origin-right grayscale contrast-[1.1] group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500"
+                    className="project-img duotone-lime w-full h-full object-cover origin-right"
                     alt={p.imageAlt}
                   />
                 ) : (
