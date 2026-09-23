@@ -63,6 +63,15 @@ export default function Projects() {
       },
     });
 
+    // Dwell zone on the first card before it starts leaving. Card 1 lives at
+    // progress 0 — the very edge of the pinned section — so without a hold you
+    // slip straight out to the section above (especially with Lenis momentum
+    // when scrolling up). This hold is ~1.5× a card's exit segment (~1.07), so
+    // there's a real stretch of scroll where card 1 sits fully visible before
+    // you leave the section. Paired with a taller wrapper (see index.css) it
+    // becomes a comfortable "landing" rather than a knife-edge.
+    tl.to({}, { duration: 1.6 });
+
     cards.forEach((card, i) => {
       if (i === total - 1) return;
       const img = card.querySelector<HTMLElement>('.project-img');
@@ -72,25 +81,34 @@ export default function Projects() {
       const title = card.querySelector<HTMLElement>('.project-title');
       const label = `r${i}`;
 
+      // Scrubbed timelines play in reverse when scrolling up. Asymmetric eases
+      // (.in / .out) look smooth one way and rough the other — reversed .out
+      // behaves like .in and vice versa. Use symmetric eases (inOut / none) so
+      // every transition feels identical scrolling down AND up.
       if (desc) {
         tl.to(desc, {
-          opacity: 0, y: -15, duration: 0.3, ease: 'power2.in',
+          opacity: 0, y: -15, duration: 0.3, ease: 'power1.inOut',
         }, label);
       }
-      if (ctaEl) tl.to(ctaEl, { opacity: 0, duration: 0.25, ease: 'power2.in' }, label);
+      if (ctaEl) tl.to(ctaEl, { opacity: 0, duration: 0.25, ease: 'power1.inOut' }, label);
       if (tags.length) {
         tl.to(tags, {
-          opacity: 0, scale: 0.9, stagger: 0.02, duration: 0.2, ease: 'power2.in',
+          opacity: 0, scale: 0.9, stagger: 0.02, duration: 0.2, ease: 'power1.inOut',
         }, label);
       }
-      if (img) tl.to(img, { scale: 1.15, duration: 0.9, ease: 'power2.in' }, `${label}+=0.1`);
+      if (img) tl.to(img, { scale: 1.15, duration: 0.9, ease: 'power1.inOut' }, `${label}+=0.1`);
       if (title) {
         tl.to(title, {
-          y: -30, opacity: 0, duration: 0.45, ease: 'power3.in',
+          y: -30, opacity: 0, duration: 0.45, ease: 'power1.inOut',
         }, `${label}+=0.2`);
       }
+      // Outgoing card eases back into depth (slight scale + lift) as it's
+      // clipped, so revealing the next card feels continuous, not a hard cut.
       tl.to(card, {
-        clipPath: 'inset(0 0 100% 0 round 16px)', duration: 0.8, ease: 'power3.inOut',
+        scale: 0.96, y: -20, transformOrigin: 'center top', duration: 0.8, ease: 'power2.inOut',
+      }, `${label}+=0.15`);
+      tl.to(card, {
+        clipPath: 'inset(0 0 100% 0 round 16px)', duration: 0.8, ease: 'power2.inOut',
       }, `${label}+=0.15`);
       tl.to({}, { duration: 0.12 });
     });

@@ -31,7 +31,9 @@ export default function App() {
     if (!pageReady) return;
 
     const lenis = new Lenis({
-      duration: 1.4,
+      // Slightly longer glide smooths all scroll — including the card-stack —
+      // without touching the GSAP timeline, so card/counter sync is preserved.
+      duration: 1.6,
       easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
       smoothWheel: true,
       syncTouch: false,

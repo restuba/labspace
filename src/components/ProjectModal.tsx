@@ -203,7 +203,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
       modalLenis = new Lenis({
         wrapper: panel,
         content: contentEl,
-        duration: 1.4,
+        duration: 1.6,
         easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
         smoothWheel: true,
         syncTouch: false,
