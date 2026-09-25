@@ -5,7 +5,7 @@ export default function AboutIntro() {
   const body = about.lines.join(' ');
 
   return (
-    <section id="about-intro" className="relative bg-paper text-ink pt-28 md:pt-40 pb-24 md:pb-36 px-gutter overflow-hidden">
+    <section id="about-intro" className="relative bg-paper text-ink section-pad px-gutter overflow-hidden">
       {/* Numbered header */}
       <div className="grid-12 hairline-b pb-4 mb-12 md:mb-20 items-baseline">
         <span className="eyebrow col-span-6" data-reveal>{about.label}</span>
@@ -26,7 +26,7 @@ export default function AboutIntro() {
             ))}
           </h2>
           {/* Justified body block in a narrow column */}
-          <p className="swiss-justify text-ink/70 leading-relaxed max-w-md" data-reveal>
+          <p className="swiss-justify on-paper-body leading-relaxed max-w-md" data-reveal>
             {body}
             {' '}
             Every experiment here starts as a question and ends either shipped or archived — both count as an answer.

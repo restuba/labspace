@@ -28,7 +28,7 @@ export default function Footer() {
   }, { scope: footerRef });
 
   return (
-    <footer ref={footerRef} className="dark-section bg-ink text-paper/70 px-gutter pt-16 md:pt-24 pb-8" data-section-reveal>
+    <footer ref={footerRef} className="dark-section bg-ink on-ink-body px-gutter pt-16 md:pt-24 pb-8" data-section-reveal>
       {/* Info grid — aligned to the 12-column system */}
       <div className="grid-12 gap-y-8 border-t border-paper/20 pt-10 mb-16 md:mb-24" data-section-reveal-item>
         <div className="col-span-6 md:col-span-3">

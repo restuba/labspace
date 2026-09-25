@@ -92,7 +92,7 @@ export default function CTA() {
   }, { scope: sectionRef });
 
   return (
-    <section id="cta" ref={sectionRef} className="dark-section py-32 md:py-48 px-gutter bg-ink text-paper relative overflow-hidden">
+    <section id="cta" ref={sectionRef} className="dark-section section-pad px-gutter bg-ink text-paper relative overflow-hidden">
       <div ref={glowRef} className="hidden" aria-hidden="true" />
 
       {/* Red actor — disc anchored top-right */}

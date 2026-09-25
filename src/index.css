@@ -19,7 +19,26 @@
 }
 
 /* Accent as an rgb triple so tints share one source of truth. */
-:root { --accent-rgb: 227, 6, 19; }
+:root {
+  --accent-rgb: 227, 6, 19;
+  /* Baseline unit — vertical rhythm. All section padding & gaps are multiples. */
+  --baseline: 8px;
+  --section-pad: clamp(4rem, 9vh, 9rem);   /* 12 baselines-ish, consistent */
+  /* Fixed text tints — no ad-hoc opacity. Two steps on paper, two on ink. */
+  --text-body-ink: #2A2A2A;      /* body copy on paper */
+  --text-subtle: #767676;        /* secondary on paper (= muted) */
+  --text-body-paper: rgba(255, 255, 255, 0.82); /* body on ink */
+  --text-subtle-paper: rgba(255, 255, 255, 0.55); /* secondary on ink */
+}
+
+/* Consistent vertical section padding — one rhythm across the whole page. */
+.section-pad { padding-top: var(--section-pad); padding-bottom: var(--section-pad); }
+
+/* Fixed text-tint utilities (replace random /60 /70 opacities). */
+.text-subtle { color: var(--text-subtle); }
+.on-ink-body { color: var(--text-body-paper); }
+.on-ink-subtle { color: var(--text-subtle-paper); }
+.on-paper-body { color: var(--text-body-ink); }
 
 /* ── Header dark mode (toggled by scroll in App.tsx) ── */
 .header-dark .header-bg { background: rgba(0,0,0,0.94) !important; border-color: rgba(255,255,255,0.06) !important; }

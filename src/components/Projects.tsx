@@ -205,7 +205,7 @@ export default function Projects() {
                     {p.title}
                   </h3>
                   <div className="project-desc">
-                    <p className="swiss-justify text-sm md:text-base text-ink/60 leading-relaxed max-w-sm">{p.description}</p>
+                    <p className="swiss-justify text-sm md:text-base on-paper-body leading-relaxed max-w-sm">{p.description}</p>
                   </div>
                 </div>
                 <div className="project-cta flex items-center gap-3 pt-6 hairline">

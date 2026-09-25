@@ -5,7 +5,7 @@ export default function ExpertiseHeading() {
   return (
     <section
       id="expertise-heading"
-      className="dark-section relative bg-ink text-paper py-24 md:py-40 px-gutter overflow-hidden"
+      className="dark-section relative bg-ink text-paper section-pad px-gutter overflow-hidden"
     >
       {/* Red actor — a disc anchored bottom-right */}
       <div
@@ -21,7 +21,7 @@ export default function ExpertiseHeading() {
 
       {/* Vertical label on the right edge */}
       <div className="absolute top-0 bottom-0 right-0 flex items-center z-[3] pointer-events-none" style={{ right: 'calc(var(--gutter) - 0.75rem)' }}>
-        <span className="vertical-label text-paper/50">Toolkit — build, break, rebuild</span>
+        <span className="vertical-label on-ink-subtle">Toolkit — build, break, rebuild</span>
       </div>
 
       {/* Numbered header */}
