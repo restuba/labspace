@@ -69,7 +69,7 @@ export default function Hero({ ready }: Props) {
           <span className="eyebrow col-span-6 text-right text-muted">
             {hero.title}
             {' '}
-            © 2025
+            ©
           </span>
         </div>
       </div>

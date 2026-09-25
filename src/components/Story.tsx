@@ -76,7 +76,6 @@ export default function Story() {
           <div className="flex items-baseline gap-4 border-b border-ink/15 pb-5 mb-10">
             <span className="swiss-num text-accent">05</span>
             <span className="reveal-line eyebrow inline-block" data-reveal>{story.label}</span>
-            <span className="eyebrow text-muted ml-auto hidden md:block">Est. 2019</span>
           </div>
           <h2 className="swiss-h1 mb-8">
             {story.titleLines.map(renderLine)}

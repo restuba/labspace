@@ -6,7 +6,6 @@ export const site = {
   name: 'labspace',
   email: 'resbayuaji@gmail.com',
   location: 'Indonesia',
-  year: '2025',
 };
 
 export const hero = {
@@ -158,7 +157,7 @@ export const services = [
 
 export const story = {
   label: 'Notes',
-  titleLines: ['Tinkering', 'with things since', 'em:2019.'],
+  titleLines: ['Tinkering,', 'testing, and', 'shipping.'],
   body: 'This is where techniques get tested before they earn their place in real work — animation, architecture, editor internals, cross-platform builds. Some experiments ship. Most just teach a lesson and get archived. All of them start here.',
   image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop',
   imageAlt: 'Workspace',
@@ -173,7 +172,6 @@ export const cta = {
 
 export const footer = {
   personal: {
-    name: 'Restu Bayu Aji',
     location: 'Indonesia',
     email: 'resbayuaji@gmail.com',
   },

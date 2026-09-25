@@ -274,6 +274,16 @@ body { margin: 0; overflow-x: clip; }
 /* The single red geometric actor. A hard-edged disc; no gradient, no blur. */
 .swiss-disc { border-radius: 50%; background: var(--color-accent); }
 
+/* Wordmark sitting ABOVE a ruled line: the whole word (descenders included)
+   rests on the line, nothing crosses it. line-height 1 makes the box hug the
+   glyphs; a small negative bottom trims the font's built-in descent gap so the
+   border sits just under the lowest point of the type. */
+.wordmark-ruled {
+  display: block;
+  line-height: 1;
+  margin-bottom: -0.1375em;
+}
+
 /* Categorical label — small caps, set (not spaced-out). */
 .eyebrow {
   font-family: var(--font-sans);
