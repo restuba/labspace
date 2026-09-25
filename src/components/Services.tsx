@@ -53,7 +53,7 @@ export default function Services() {
             >
               <div>
                 <div className="flex justify-between items-start mb-6">
-                  <span className="swiss-num text-4xl md:text-5xl text-muted leading-none group-hover:text-accent transition-colors duration-300">{svc.index.replace(/[()]/g, '')}</span>
+                  <span className="swiss-figure text-muted leading-none group-hover:text-accent transition-colors duration-300" style={{ fontSize: 'clamp(3.5rem, 6vw, 6rem)' }}>{svc.index.replace(/[()]/g, '')}</span>
                 </div>
                 <h3 className="swiss-h2 whitespace-nowrap mb-4">
                   {svc.title}

@@ -87,7 +87,7 @@ export default function Story() {
             <img src={story.image} className="w-full h-full object-cover" alt={story.imageAlt} />
           </div>
 
-          <p className="reveal-line text-base md:text-lg text-ink/70 leading-relaxed max-w-lg" data-reveal>
+          <p className="reveal-line swiss-justify text-base md:text-lg text-ink/70 leading-relaxed max-w-lg" data-reveal>
             {story.body}
           </p>
         </div>

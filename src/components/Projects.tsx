@@ -185,11 +185,12 @@ export default function Projects() {
               {/* Info — white panel, Swiss type */}
               <div className="project-info w-full md:w-[42%] p-6 md:p-10 flex flex-col justify-between bg-paper text-ink relative z-10">
                 <div>
-                  <div className="flex items-start justify-between mb-8">
-                    <span className="swiss-num text-5xl md:text-6xl leading-none text-accent">
+                  {/* Giant folio + tags */}
+                  <div className="flex items-start justify-between mb-6">
+                    <span className="swiss-figure block text-accent" style={{ fontSize: 'clamp(4.5rem, 9vw, 9rem)' }}>
                       {p.index}
                     </span>
-                    <div className="flex flex-col items-end gap-1 max-w-[60%]">
+                    <div className="flex flex-col items-end gap-1 max-w-[55%] pt-2">
                       {p.tags.map((tag) => (
                         <span
                           key={tag}
@@ -204,7 +205,7 @@ export default function Projects() {
                     {p.title}
                   </h3>
                   <div className="project-desc">
-                    <p className="text-sm md:text-base text-ink/60 leading-relaxed max-w-sm">{p.description}</p>
+                    <p className="swiss-justify text-sm md:text-base text-ink/60 leading-relaxed max-w-sm">{p.description}</p>
                   </div>
                 </div>
                 <div className="project-cta flex items-center gap-3 pt-6 hairline">

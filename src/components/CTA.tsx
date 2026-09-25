@@ -95,21 +95,33 @@ export default function CTA() {
     <section id="cta" ref={sectionRef} className="dark-section py-32 md:py-48 px-gutter bg-ink text-paper relative overflow-hidden">
       <div ref={glowRef} className="hidden" aria-hidden="true" />
 
-      <div className="grid-12 items-baseline border-b border-paper/20 pb-5 mb-14 md:mb-20 relative z-10">
+      {/* Red actor — disc anchored top-right */}
+      <div
+        className="absolute rounded-full swiss-disc z-[1] pointer-events-none"
+        style={{
+          width: 'clamp(220px, 26vw, 420px)',
+          height: 'clamp(220px, 26vw, 420px)',
+          top: '8%',
+          right: '5%',
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="grid-12 items-baseline border-b border-paper/20 pb-5 mb-14 md:mb-20 relative z-[2]">
         <span className="swiss-num text-accent col-span-2 md:col-span-1">06</span>
         <span className="eyebrow col-span-6 md:col-span-7">Contact</span>
         <span className="eyebrow text-muted col-span-4 text-right">Open to ideas</span>
       </div>
 
-      <div className="relative z-10 grid-12">
-        <div className="col-span-12 md:col-span-11">
-          {/* Headline — flush-left, tight */}
-          <h2 className="swiss-display font-bold">
+      <div className="relative z-[2] grid-12">
+        <div className="col-span-12">
+          {/* Poster headline */}
+          <h2 className="swiss-poster mix-blend-difference text-paper">
             {cta.line1.map((line, i) => (
-              <span key={i} className="reveal-line" data-reveal>{line}</span>
+              <span key={i} className="reveal-line block" data-reveal>{line}</span>
             ))}
-            <span className="reveal-line" data-reveal>
-              <em ref={targetRef} className="scramble-target text-accent not-italic">{cta.scrambleWords[0]}</em>
+            <span className="reveal-line block" data-reveal>
+              <em ref={targetRef} className="scramble-target not-italic">{cta.scrambleWords[0]}</em>
             </span>
           </h2>
 
