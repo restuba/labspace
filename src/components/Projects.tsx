@@ -150,8 +150,8 @@ export default function Projects() {
   return (
     <section id="projects" ref={wrapperRef} className="project-wrapper relative bg-paper text-ink">
       <div className="project-sticky sticky top-0 h-screen w-full flex flex-col px-gutter pt-24 pb-6">
-        {/* Numbered section header on a hairline */}
-        <div className="w-full grid-12 items-baseline mb-4 hairline-b pb-4">
+        {/* Numbered section header */}
+        <div className="w-full grid-12 items-baseline pb-4">
           <span className="swiss-num text-accent col-span-2 md:col-span-1">03</span>
           <h2 className="eyebrow col-span-6 md:col-span-7">Experiments</h2>
           <div className="project-counter col-span-4 text-right swiss-num text-sm">
@@ -164,13 +164,13 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Progress bar — thin rule */}
-        <div className="w-full h-px bg-ink/10 mb-4 overflow-hidden">
-          <div ref={progressRef} className="project-progress h-full bg-accent" style={{ width: '0%' }} />
+        {/* Single rule — the header underline AND the scroll progress indicator */}
+        <div className="w-full h-px bg-ink/15 mb-4 relative overflow-hidden">
+          <div ref={progressRef} className="project-progress absolute inset-0 h-full bg-accent" style={{ width: '0%' }} />
         </div>
 
-        {/* Card stack — hairline frame */}
-        <div className="project-stack relative flex-1 w-full overflow-hidden border border-ink/15 bg-paper">
+        {/* Card stack — top hairline only; cards snap to the page grid */}
+        <div className="project-stack relative flex-1 w-full overflow-hidden border-t border-ink/15 bg-paper">
           {projects.map((p, i) => (
             <a
               key={p.index}
@@ -179,11 +179,11 @@ export default function Projects() {
               rel={p.caseStudy ? undefined : 'noopener noreferrer'}
               onClick={(e) => openCaseStudy(e, p.caseStudy)}
               data-cursor={p.caseStudy ? 'Read ↗' : 'View ↗'}
-              className="project-card absolute inset-0 flex flex-col md:flex-row overflow-hidden cursor-pointer group bg-paper"
+              className="project-card absolute inset-0 grid-12 overflow-hidden cursor-pointer group bg-paper"
               style={{ zIndex: (projects.length - i) * 10 }}
             >
-              {/* Info — white panel, Swiss type */}
-              <div className="project-info w-full md:w-[42%] p-6 md:p-10 flex flex-col justify-between bg-paper text-ink relative z-10">
+              {/* Info — columns 1–5, flush to the page grid (no left padding) */}
+              <div className="project-info col-span-12 md:col-span-5 py-6 md:py-10 pr-6 md:pr-10 flex flex-col justify-between bg-paper text-ink relative z-10">
                 <div>
                   {/* Giant folio + tags */}
                   <div className="flex items-start justify-between mb-6">
@@ -216,8 +216,8 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Media — hairline divider, grayscale→colour on hover */}
-              <div className={`project-media w-full md:w-[58%] h-60 md:h-auto overflow-hidden relative border-t md:border-t-0 md:border-l border-ink/15 ${p.mediaBg}`}>
+              {/* Media — columns 6–12, hairline divider on the column line */}
+              <div className={`project-media col-span-12 md:col-span-7 h-60 md:h-auto overflow-hidden relative border-t md:border-t-0 md:border-l border-ink/15 ${p.mediaBg}`}>
                 {p.image ? (
                   <img
                     src={p.image}

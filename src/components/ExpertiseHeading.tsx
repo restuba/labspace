@@ -32,7 +32,7 @@ export default function ExpertiseHeading() {
 
       {/* Poster headline */}
       <div className="grid-12 relative z-[2] mix-blend-difference">
-        <h2 className="swiss-poster text-paper col-span-12">
+        <h2 className="swiss-poster-lines text-paper col-span-12">
           {expertiseHeading.lines.map((line, i) => (
             <span key={i} className="reveal-line block" data-reveal>{line}</span>
           ))}

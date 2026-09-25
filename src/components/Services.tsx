@@ -22,11 +22,15 @@ export default function Services() {
         },
       });
 
+      // Collapse each passed panel to exactly one 12-column unit. The freed
+      // column is absorbed by the flex-grow last panel, so every panel edge
+      // stays on a grid line at rest and at each slide-end.
+      const ONE_COL = `${100 / 12}%`;
       panels.forEach((panel, i) => {
         const desc = panel.querySelector<HTMLElement>('.service-desc');
         const line = panel.querySelector<HTMLElement>('.service-line');
         const label = `s${i}`;
-        tl.to(panel, { width: 90, duration: 1, ease: 'power2.inOut' }, label);
+        tl.to(panel, { width: ONE_COL, duration: 1, ease: 'power2.inOut' }, label);
         if (desc) tl.to(desc, { opacity: 0, duration: 0.5, ease: 'power2.in' }, label);
         if (line) tl.to(line, { width: 0, duration: 0.6 }, label);
         tl.to({}, { duration: 0.08 });
@@ -45,7 +49,7 @@ export default function Services() {
           <span className="eyebrow text-muted col-span-4 text-right hidden md:block">What it&apos;s built with</span>
         </div>
 
-        <div className="services-list flex flex-col md:flex-row w-full flex-1 max-h-[68vh] border-t border-l border-ink/15">
+        <div className="services-list flex flex-col md:flex-row w-full flex-1 max-h-[68vh] border-t border-ink/15">
           {services.map((svc) => (
             <div
               key={svc.title}

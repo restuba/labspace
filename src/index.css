@@ -115,8 +115,11 @@ body { margin: 0; overflow-x: clip; }
   transform: translateY(-2px);
 }
 @media (min-width: 768px) {
-  .service-panel { width: 280px; }
-  .service-panel-last { width: 400px; flex-grow: 1; }
+  /* Widths as exact 12-column fractions so panel edges land on grid lines,
+     at rest AND at each collapse step (GSAP animates between these values).
+     Rest: 4 panels × 2 cols (8) + last 4 cols = 12. Collapsed panel = 1 col. */
+  .service-panel { width: calc(100% * 2 / 12); }
+  .service-panel-last { width: calc(100% * 4 / 12); flex-grow: 1; }
 }
 @media (max-width: 767px) {
   .service-panel { width: 100% !important; }
@@ -222,11 +225,14 @@ body { margin: 0; overflow-x: clip; }
 .swiss-h2 { font-size: var(--text-h2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
 .swiss-body-lg { font-size: var(--text-body-lg); line-height: 1.4; }
 
-/* Poster-grade display — bigger, tighter; type becomes the image. */
-.swiss-poster { font-size: clamp(4.5rem, 20vw, 22rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.82; }
+/* Poster-grade display — type as image. Single-line wordmarks (Hero, Footer)
+   can go huge; multi-line headlines use .swiss-poster-lines, sized so several
+   lines still fit the viewport without clipping. */
+.swiss-poster { font-size: clamp(3.5rem, 14vw, 15rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.85; }
+.swiss-poster-lines { font-size: clamp(2.75rem, 7.5vw, 8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; }
 
 /* Giant section figure — the number as a graphic element, not a marker. */
-.swiss-figure { font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.04em; line-height: 0.8; font-size: clamp(6rem, 16vw, 16rem); }
+.swiss-figure { font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.04em; line-height: 0.8; font-size: clamp(5rem, 12vw, 13rem); }
 
 /* Vertical label — set 90°, riding a section edge (Swiss poster signature). */
 .vertical-label {
@@ -280,7 +286,8 @@ body { margin: 0; overflow-x: clip; }
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--col-gap);
 }
-.grid-overlay-inner > span { border-left: 1px solid color-mix(in srgb, var(--color-ink) 5%, transparent); }
+/* Neutral 50% grey at low alpha reads on both paper and ink sections. */
+.grid-overlay-inner > span { border-left: 1px solid rgba(128, 128, 128, 0.14); }
 .grid-overlay-inner > span:first-child { border-left: 0; }
 
 /* ── Grain/noise overlay ── */

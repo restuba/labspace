@@ -63,7 +63,7 @@ export default function Footer() {
 
       {/* Giant edge-to-edge wordmark — lowercase, restrained */}
       <div data-section-reveal-item>
-        <h2 className="swiss-poster lowercase text-paper leading-[0.8]" style={{ fontSize: 'clamp(5rem, 24vw, 26rem)' }}>
+        <h2 className="lowercase text-paper font-extrabold leading-[0.8] tracking-[-0.05em]" style={{ fontSize: 'min(19vw, 30vh)' }}>
           {site.name}
           <span className="text-accent">.</span>
         </h2>

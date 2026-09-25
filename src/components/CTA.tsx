@@ -116,7 +116,7 @@ export default function CTA() {
       <div className="relative z-[2] grid-12">
         <div className="col-span-12">
           {/* Poster headline */}
-          <h2 className="swiss-poster mix-blend-difference text-paper">
+          <h2 className="swiss-poster-lines mix-blend-difference text-paper">
             {cta.line1.map((line, i) => (
               <span key={i} className="reveal-line block" data-reveal>{line}</span>
             ))}
