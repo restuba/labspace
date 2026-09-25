@@ -30,6 +30,7 @@ export default function Header() {
       <a
         href="#hero"
         onClick={scrollTo}
+        data-cursor="Top"
         className="relative z-10 flex items-center gap-2 header-text text-primary transition-colors duration-700"
       >
         <Logo size={26} />
@@ -42,6 +43,7 @@ export default function Header() {
             key={item.label}
             href={item.href}
             onClick={scrollTo}
+            data-cursor="Go ↗"
             className="header-text text-primary transition-colors duration-700 hover:text-accent"
           >
             <span className="opacity-40 mr-1.5">

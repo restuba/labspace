@@ -318,6 +318,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
                   href={caseStudy.liveHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="Open ↗"
                   className="group inline-flex items-center gap-4 bg-accent text-ink px-8 py-4 font-mono font-semibold uppercase tracking-widest text-sm hover:bg-paper transition-colors duration-300"
                 >
                   <span>Visit live</span>
@@ -327,6 +328,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
                   href={caseStudy.codeHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="Code ↗"
                   className="eyebrow text-paper/60 hover:text-accent pb-1 transition-colors duration-300"
                 >
                   View code ↗

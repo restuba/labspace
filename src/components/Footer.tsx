@@ -41,7 +41,7 @@ export default function Footer() {
         </div>
         <div>
           <span className="eyebrow opacity-60 block mb-3">Email</span>
-          <a href={`mailto:${footer.personal.email}`} className="text-sm footer-link text-paper inline-block">
+          <a href={`mailto:${footer.personal.email}`} className="text-sm footer-link text-paper inline-block" data-cursor="Email">
             {footer.personal.email}
           </a>
         </div>

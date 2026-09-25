@@ -121,6 +121,7 @@ export default function CTA() {
             href={cta.ctaHref}
             className="group inline-flex items-center gap-6 bg-accent text-ink px-10 py-6 text-lg md:text-2xl font-mono font-semibold uppercase tracking-wide hover:bg-paper transition-colors duration-300"
             data-magnetic="0.25"
+            data-cursor="Say hi"
           >
             <span>{cta.ctaLabel}</span>
             <span className="inline-block transition-transform duration-500 group-hover:translate-x-2 group-hover:-translate-y-1">↗</span>

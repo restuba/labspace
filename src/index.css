@@ -264,18 +264,25 @@ body { margin: 0; overflow-x: clip; }
   font-weight: 600;
   color: var(--color-ink);
   background: var(--color-accent);
+  /* A contrasting border keeps the pill legible on ANY surface — including
+     duotone imagery whose pixel colour can't be read from backgroundColor.
+     Default (lime block) gets an ink outline; inverted gets a lime outline. */
+  border: 1.5px solid var(--color-ink);
   padding: 5px 10px;
   white-space: nowrap;
   opacity: 0;
   transform: scale(0.5);
   transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.cursor-label.is-active { opacity: 1; transform: scale(1); }
+/* is-active toggled on the wrapper (.custom-cursor-label) by CustomCursor.
+   A single style — lime block, ink border + text — legible on any surface. */
+.custom-cursor-label.is-active .cursor-label { opacity: 1; transform: scale(1); }
 
 /* ── Custom cursor — hide on mobile/touch ── */
 @media (hover: none), (pointer: coarse) {
   .custom-cursor-dot,
-  .custom-cursor-circle { display: none !important; }
+  .custom-cursor-circle,
+  .custom-cursor-label { display: none !important; }
 }
 @media (hover: hover) {
   * { cursor: none !important; }
