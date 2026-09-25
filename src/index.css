@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #000000;
+  /* Swiss / International Typographic: white, black, one Swiss red. Disciplined,
+     neutral, precise — the grid and the type do the work, not colour. */
+  --color-primary: #111111;
   --color-bg: #FFFFFF;
   --color-secondary: #1A1A1A;
-  /* Brutalist-lux palette: electric lime accent + pure ink for dark sections. */
-  --color-accent: #C6F24E;
-  --color-ink: #0A0A0A;
-  --color-paper: #F2F0EB;
-  --color-muted: #94949C;
+  --color-accent: #E30613; /* Swiss red */
+  --color-ink: #111111;
+  --color-paper: #FFFFFF;
+  --color-muted: #767676;
 
-  /* Fraunces — a display serif with real character (optical sizing + soft axis)
-     for the editorial voice; JetBrains Mono for the brutalist labels. */
-  --font-serif: "Fraunces", "Times New Roman", serif;
+  /* Inter — a neutral grotesque standing in for Helvetica. One family, used
+     across the whole system with a disciplined scale. */
+  --font-serif: "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Inter", system-ui, sans-serif;
 }
 
-/* Accent as an rgb triple so glows/gradients can share the one source of truth. */
-:root { --accent-rgb: 198, 242, 78; }
+/* Accent as an rgb triple so tints share one source of truth. */
+:root { --accent-rgb: 227, 6, 19; }
 
 /* ── Header dark mode (toggled by scroll in App.tsx) ── */
 .header-dark .header-bg { background: rgba(0,0,0,0.94) !important; border-color: rgba(255,255,255,0.06) !important; }
@@ -37,7 +38,7 @@ html.lenis body { height: auto; }
 *::before,
 *::after { box-sizing: border-box; }
 
-::selection { background: #C6F24E; color: #000000; }
+::selection { background: #E30613; color: #FFFFFF; }
 
 /* ponytail: use overflow-clip not overflow-hidden — hidden creates a scroll
    container on html/body which breaks position:sticky in Chrome/Safari. clip
@@ -93,10 +94,10 @@ body { margin: 0; overflow-x: clip; }
 }
 .project-card:hover .project-img { transform: scale(1.04); }
 
-/* Lime duotone on project imagery — processed at rest, true colour on hover.
-   Filter is defined once in App.tsx (#duotone-lime). */
+/* Project imagery: neutral grayscale at rest, full colour on hover — Swiss
+   restraint, no tinting. */
 .duotone-lime {
-  filter: url(#duotone-lime);
+  filter: grayscale(1) contrast(1.02);
   transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .project-card:hover .duotone-lime { filter: none; }
@@ -185,54 +186,45 @@ body { margin: 0; overflow-x: clip; }
    low-end GPUs; drop the ambient glow and soften shadows if profiling shows
    dropped frames. */
 
-/* ── Brutalist-lux display type ────────────────────────────────────────────
-   Fraunces at its high optical size gets dramatic thick/thin contrast — the
-   editorial "voice". Applied to oversized headings via .display. */
+/* ── Swiss / International Typographic system ───────────────────────────────
+   The whole voice is Inter, set tightly. Display = large, heavy, negative
+   tracking, flush-left. No serifs, no decoration. */
 .display {
-  font-family: var(--font-serif);
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
-  letter-spacing: -0.02em;
-  line-height: 0.88;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
 }
-.display-tight { line-height: 0.82; letter-spacing: -0.03em; }
+.display-tight { line-height: 0.86; letter-spacing: -0.04em; }
 
-/* Mono eyebrow label used across sections: [ 01 — LABEL ] */
+/* Small uppercase label — the categorical marker at the top of each block.
+   Inter, tight tracking (Swiss labels are set, not spaced out like mono). */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-weight: 600;
 }
 
-/* Section marquee (reused by Expertise + others). */
-.brutal-marquee { display: flex; width: max-content; will-change: transform; animation: heroMarquee 28s linear infinite; }
+/* Tabular section numbers (01, 02 …) — a Swiss signature. */
+.swiss-num { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.01em; }
 
-/* ── Brutalist-lux Hero ──────────────────────────────────────────────────── */
-.hero-brutal { background: var(--color-ink); }
+/* Hairline rule — the thin structural divider used throughout. */
+.hairline { border: 0; border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent); }
+.hairline-b { border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent); }
 
-/* Mono grid lines — a real column/row system, not a single cross. */
-.hero-grid-line { background: rgba(255, 255, 255, 0.06); }
-
-/* RGB-split / chromatic aberration on the display title. Two clones of the
-   text are offset in opposite directions and tinted; --split is driven from
-   JS off pointer velocity, so the aberration only blooms while you move. */
-.hero-split { position: relative; display: inline-block; }
-.hero-split > .hero-split-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-  opacity: 0.55;
+/* Visible 12-column grid overlay — draws thin column rules as a design
+   statement (Müller-Brockmann). Sits behind content; pointer-transparent. */
+.swiss-grid {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent calc(100% / 12 - 1px),
+    color-mix(in srgb, var(--color-ink) 6%, transparent) calc(100% / 12 - 1px),
+    color-mix(in srgb, var(--color-ink) 6%, transparent) calc(100% / 12)
+  );
 }
-.hero-split > .hero-split-r { color: #ff0040; transform: translate3d(calc(var(--split, 0px) * -1), 0, 0); mix-blend-mode: screen; }
-.hero-split > .hero-split-b { color: #00e5ff; transform: translate3d(var(--split, 0px), 0, 0); mix-blend-mode: screen; }
-
-/* Brutalist marquee strip. Duration is scroll-velocity-nudged via --marquee-x
-   but has a baseline drift so it never fully stops. */
-.hero-marquee { display: flex; width: max-content; will-change: transform; animation: heroMarquee 32s linear infinite; }
-@keyframes heroMarquee { to { transform: translateX(-50%); } }
 
 /* ── Grain/noise overlay ── */
 .grain-overlay {

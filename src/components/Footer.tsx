@@ -29,24 +29,24 @@ export default function Footer() {
 
   return (
     <footer ref={footerRef} className="dark-section bg-ink text-paper/70 px-6 md:px-10 pt-16 md:pt-24 pb-8" data-section-reveal>
-      {/* Info grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-paper/15 pt-10 mb-16 md:mb-24" data-section-reveal-item>
-        <div>
-          <span className="eyebrow opacity-60 block mb-3">Name</span>
+      {/* Info grid — aligned to the 12-column system */}
+      <div className="grid grid-cols-2 md:grid-cols-12 gap-x-4 gap-y-8 border-t border-paper/20 pt-10 mb-16 md:mb-24" data-section-reveal-item>
+        <div className="md:col-span-3">
+          <span className="eyebrow text-muted block mb-3">Name</span>
           <p className="text-sm text-paper">{footer.personal.name}</p>
         </div>
-        <div>
-          <span className="eyebrow opacity-60 block mb-3">Location</span>
+        <div className="md:col-span-3">
+          <span className="eyebrow text-muted block mb-3">Location</span>
           <p className="text-sm text-paper">{footer.personal.location}</p>
         </div>
-        <div>
-          <span className="eyebrow opacity-60 block mb-3">Email</span>
+        <div className="md:col-span-3">
+          <span className="eyebrow text-muted block mb-3">Email</span>
           <a href={`mailto:${footer.personal.email}`} className="text-sm footer-link text-paper inline-block" data-cursor="Email">
             {footer.personal.email}
           </a>
         </div>
-        <div>
-          <span className="eyebrow opacity-60 block mb-3">Social</span>
+        <div className="md:col-span-3">
+          <span className="eyebrow text-muted block mb-3">Social</span>
           <ul className="flex flex-col gap-1.5 text-sm">
             {footer.social.map((item) => (
               <li key={item.label}>
@@ -61,22 +61,23 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant edge-to-edge wordmark */}
+      {/* Giant edge-to-edge wordmark — lowercase, restrained */}
       <div data-section-reveal-item>
-        <h2 className="display font-semibold uppercase text-accent leading-[0.8] text-[26vw] md:text-[22vw] -ml-1">
+        <h2 className="display font-bold lowercase text-paper leading-[0.8] text-[26vw] md:text-[22vw] -ml-1">
           {site.name}
+          <span className="text-accent">.</span>
         </h2>
       </div>
 
-      <div className="border-t border-paper/10 pt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4" data-section-reveal-item>
-        <span className="eyebrow opacity-40">
+      <div className="border-t border-paper/20 pt-6 grid grid-cols-12 gap-4 items-baseline" data-section-reveal-item>
+        <span className="eyebrow text-muted col-span-12 md:col-span-6">
           &copy;
           {' '}
           {site.year}
           {' '}
           {footer.personal.name}
         </span>
-        <span className="eyebrow opacity-40">A personal playground — always half-finished</span>
+        <span className="eyebrow text-muted col-span-12 md:col-span-6 md:text-right">A personal playground — always half-finished</span>
       </div>
     </footer>
   );

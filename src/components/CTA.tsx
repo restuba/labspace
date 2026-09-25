@@ -93,39 +93,37 @@ export default function CTA() {
 
   return (
     <section id="cta" ref={sectionRef} className="dark-section py-32 md:py-48 px-6 md:px-10 bg-ink text-paper relative overflow-hidden">
-      {/* Radial glow — opacity driven by GSAP scroll */}
-      <div
-        ref={glowRef}
-        className="cta-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] rounded-full opacity-0 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(var(--accent-rgb), 0.12), transparent 65%)' }}
-      />
+      <div ref={glowRef} className="hidden" aria-hidden="true" />
 
-      <div className="flex items-center justify-between border-b border-paper/15 pb-5 mb-14 md:mb-20 relative z-10">
-        <span className="eyebrow">[ 05 — Contact ]</span>
-        <span className="eyebrow text-accent hidden md:inline">Open to ideas</span>
+      <div className="grid grid-cols-12 gap-4 items-baseline border-b border-paper/20 pb-5 mb-14 md:mb-20 relative z-10">
+        <span className="swiss-num text-accent col-span-2 md:col-span-1">06</span>
+        <span className="eyebrow col-span-6 md:col-span-7">Contact</span>
+        <span className="eyebrow text-muted col-span-4 text-right">Open to ideas</span>
       </div>
 
-      <div className="relative z-10">
-        {/* Giant edge-to-edge headline */}
-        <h2 className="display display-tight text-[16vw] md:text-[12vw] font-semibold uppercase">
-          {cta.line1.map((line, i) => (
-            <span key={i} className="reveal-line" data-reveal>{line}</span>
-          ))}
-          <span className="reveal-line" data-reveal>
-            <em ref={targetRef} className="scramble-target text-accent not-italic">{cta.scrambleWords[0]}</em>
-          </span>
-        </h2>
+      <div className="relative z-10 grid grid-cols-12 gap-4">
+        <div className="col-span-12 md:col-span-11">
+          {/* Headline — flush-left, tight, sentence case */}
+          <h2 className="display display-tight text-[13vw] md:text-[9vw] font-bold">
+            {cta.line1.map((line, i) => (
+              <span key={i} className="reveal-line" data-reveal>{line}</span>
+            ))}
+            <span className="reveal-line" data-reveal>
+              <em ref={targetRef} className="scramble-target text-accent not-italic">{cta.scrambleWords[0]}</em>
+            </span>
+          </h2>
 
-        <div className="mt-16 reveal-line" data-reveal>
-          <a
-            href={cta.ctaHref}
-            className="group inline-flex items-center gap-6 bg-accent text-ink px-10 py-6 text-lg md:text-2xl font-mono font-semibold uppercase tracking-wide hover:bg-paper transition-colors duration-300"
-            data-magnetic="0.25"
-            data-cursor="Say hi"
-          >
-            <span>{cta.ctaLabel}</span>
-            <span className="inline-block transition-transform duration-500 group-hover:translate-x-2 group-hover:-translate-y-1">↗</span>
-          </a>
+          <div className="mt-14 reveal-line" data-reveal>
+            <a
+              href={cta.ctaHref}
+              className="group inline-flex items-center gap-4 bg-accent text-paper px-8 py-4 text-base md:text-lg font-semibold hover:bg-paper hover:text-ink transition-colors duration-300"
+              data-magnetic="0.2"
+              data-cursor="Say hi"
+            >
+              <span>{cta.ctaLabel}</span>
+              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

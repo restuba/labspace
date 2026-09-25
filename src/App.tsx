@@ -71,7 +71,7 @@ export default function App() {
           onLeaveBack: () => gsap.to(header, { y: '-102%', duration: 0.5, ease: 'power3.in' }),
         });
 
-        document.querySelectorAll<HTMLElement>('.dark-section, .services-wrapper').forEach((section) => {
+        document.querySelectorAll<HTMLElement>('.dark-section').forEach((section) => {
           ScrollTrigger.create({
             trigger: section,
             start: 'top 72px',
@@ -106,25 +106,6 @@ export default function App() {
 
       <CustomCursor />
       <div className="grain-overlay" aria-hidden="true" />
-
-      {/* Duotone filter — maps image luminance onto the palette (ink shadows,
-          lime highlights). Applied to imagery via the .duotone-lime class. */}
-      <svg aria-hidden="true" className="absolute w-0 h-0" focusable="false">
-        <filter id="duotone-lime" colorInterpolationFilters="sRGB">
-          <feColorMatrix
-            type="matrix"
-            values="0.33 0.33 0.33 0 0
-                    0.33 0.33 0.33 0 0
-                    0.33 0.33 0.33 0 0
-                    0    0    0    1 0"
-          />
-          <feComponentTransfer>
-            <feFuncR type="table" tableValues="0.039 0.776" />
-            <feFuncG type="table" tableValues="0.039 0.949" />
-            <feFuncB type="table" tableValues="0.039 0.306" />
-          </feComponentTransfer>
-        </filter>
-      </svg>
 
       <div id="page-wrapper">
         <Header />

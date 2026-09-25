@@ -148,28 +148,29 @@ export default function Projects() {
   }, { scope: wrapperRef });
 
   return (
-    <section id="projects" ref={wrapperRef} className="project-wrapper dark-section relative bg-ink text-paper">
+    <section id="projects" ref={wrapperRef} className="project-wrapper relative bg-paper text-ink">
       <div className="project-sticky sticky top-0 h-screen w-full flex flex-col px-6 md:px-10 pt-24 pb-6">
-        {/* Header row — editorial statement + oversized index */}
-        <div className="w-full flex items-end justify-between mb-4 border-b border-paper/15 pb-4">
-          <div className="flex items-center gap-4">
-            <span className="text-accent">✳</span>
-            <h2 className="eyebrow">[ Experiments ]</h2>
-          </div>
-          <div className="project-counter flex items-baseline gap-1.5 font-mono">
-            <span ref={counterRef} className="counter-current display text-4xl md:text-6xl font-bold leading-none tabular-nums text-accent">01</span>
-            <span className="text-sm opacity-30">/</span>
-            <span className="text-sm opacity-30">{String(projects.length).padStart(2, '0')}</span>
+        {/* Numbered section header on a hairline */}
+        <div className="w-full grid grid-cols-12 gap-4 items-baseline mb-4 hairline-b pb-4">
+          <span className="swiss-num text-accent col-span-2 md:col-span-1">03</span>
+          <h2 className="eyebrow col-span-6 md:col-span-7">Experiments</h2>
+          <div className="project-counter col-span-4 text-right swiss-num text-sm">
+            <span ref={counterRef} className="counter-current text-accent">01</span>
+            <span className="text-muted">
+              {' '}
+              /
+              {String(projects.length).padStart(2, '0')}
+            </span>
           </div>
         </div>
 
-        {/* Progress bar — hard-edged brutalist rail */}
-        <div className="w-full h-[3px] bg-paper/10 mb-4 overflow-hidden">
+        {/* Progress bar — thin rule */}
+        <div className="w-full h-px bg-ink/10 mb-4 overflow-hidden">
           <div ref={progressRef} className="project-progress h-full bg-accent" style={{ width: '0%' }} />
         </div>
 
-        {/* Card stack — sharp corners, hard border */}
-        <div className="project-stack relative flex-1 w-full overflow-hidden border border-paper/25">
+        {/* Card stack — hairline frame */}
+        <div className="project-stack relative flex-1 w-full overflow-hidden border border-ink/15 bg-paper">
           {projects.map((p, i) => (
             <a
               key={p.index}
@@ -178,44 +179,44 @@ export default function Projects() {
               rel={p.caseStudy ? undefined : 'noopener noreferrer'}
               onClick={(e) => openCaseStudy(e, p.caseStudy)}
               data-cursor={p.caseStudy ? 'Read ↗' : 'View ↗'}
-              className="project-card absolute inset-0 flex flex-col md:flex-row overflow-hidden cursor-pointer group"
+              className="project-card absolute inset-0 flex flex-col md:flex-row overflow-hidden cursor-pointer group bg-paper"
               style={{ zIndex: (projects.length - i) * 10 }}
             >
-              {/* Info — ink panel, mono typographic system */}
-              <div className="project-info w-full md:w-[42%] p-6 md:p-10 flex flex-col justify-between bg-ink text-paper relative z-10">
+              {/* Info — white panel, Swiss type */}
+              <div className="project-info w-full md:w-[42%] p-6 md:p-10 flex flex-col justify-between bg-paper text-ink relative z-10">
                 <div>
                   <div className="flex items-start justify-between mb-8">
-                    <span className="text-4xl md:text-5xl font-serif font-bold leading-none text-paper/15 tabular-nums">
+                    <span className="swiss-num text-5xl md:text-6xl leading-none text-accent">
                       {p.index}
                     </span>
-                    <div className="flex flex-wrap gap-2 justify-end max-w-[60%]">
+                    <div className="flex flex-col items-end gap-1 max-w-[60%]">
                       {p.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="project-tag text-[10px] uppercase tracking-widest px-2.5 py-1 border border-paper/20 font-mono text-paper/60"
+                          className="project-tag eyebrow text-muted"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <h3 className="project-title text-4xl md:text-6xl font-serif font-bold uppercase tracking-tight leading-[0.9] mb-6">
+                  <h3 className="project-title display text-4xl md:text-6xl font-bold leading-[0.95] mb-6">
                     {p.title}
                   </h3>
                   <div className="project-desc">
-                    <p className="text-sm md:text-base text-paper/70 leading-relaxed max-w-sm">{p.description}</p>
+                    <p className="text-sm md:text-base text-ink/60 leading-relaxed max-w-sm">{p.description}</p>
                   </div>
                 </div>
-                <div className="project-cta flex items-center gap-3 pt-6 border-t border-paper/10">
-                  <span className="text-xs uppercase tracking-[0.25em] font-mono font-medium text-paper/70 group-hover:text-accent transition-colors duration-300">
+                <div className="project-cta flex items-center gap-3 pt-6 hairline">
+                  <span className="eyebrow text-ink group-hover:text-accent transition-colors duration-300">
                     {p.caseStudy ? 'Read teardown' : 'Visit build'}
                   </span>
-                  <span className="text-sm text-paper/70 group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
+                  <span className="text-sm text-ink group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
                 </div>
               </div>
 
-              {/* Media — hard divider, grayscale→color on hover */}
-              <div className={`project-media w-full md:w-[58%] h-60 md:h-auto overflow-hidden relative border-t md:border-t-0 md:border-l border-paper/25 ${p.mediaBg}`}>
+              {/* Media — hairline divider, grayscale→colour on hover */}
+              <div className={`project-media w-full md:w-[58%] h-60 md:h-auto overflow-hidden relative border-t md:border-t-0 md:border-l border-ink/15 ${p.mediaBg}`}>
                 {p.image ? (
                   <img
                     src={p.image}

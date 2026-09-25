@@ -47,11 +47,11 @@ export default function Preloader({ onReveal, onComplete }: Props) {
     <div
       id="preloader"
       ref={rootRef}
-      className="fixed inset-0 z-[200] bg-ink flex flex-col items-center justify-center px-6"
+      className="fixed inset-0 z-[200] bg-paper flex flex-col items-center justify-center px-6"
     >
-      <span className="eyebrow text-accent mb-8">[ Loading ]</span>
+      <span className="eyebrow text-accent mb-8">Loading</span>
       <div className="text-center">
-        <h2 className="text-paper display text-6xl md:text-8xl font-semibold uppercase overflow-hidden">
+        <h2 className="text-ink display text-6xl md:text-8xl font-bold lowercase overflow-hidden">
           {site.name.split('').map((char, i) => (
             <span
               key={i}
@@ -62,7 +62,7 @@ export default function Preloader({ onReveal, onComplete }: Props) {
             </span>
           ))}
         </h2>
-        <div className="mt-10 mx-auto w-56 h-[2px] bg-paper/20 overflow-hidden">
+        <div className="mt-10 mx-auto w-56 h-px bg-ink/15 overflow-hidden">
           <div ref={barRef} className="h-full bg-accent" style={{ width: '0%' }} />
         </div>
       </div>
