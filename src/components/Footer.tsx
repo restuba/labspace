@@ -61,9 +61,10 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant edge-to-edge wordmark — lowercase, restrained */}
-      <div data-section-reveal-item>
-        <h2 className="lowercase text-paper font-extrabold leading-[0.8] tracking-[-0.05em]" style={{ fontSize: 'min(19vw, 30vh)' }}>
+      {/* Wordmark — sized to sit fully within the gutters on one line, so the
+          red period (the single accent) stays visible; not clipped by bleed. */}
+      <div data-section-reveal-item className="mb-10 md:mb-16">
+        <h2 className="lowercase text-paper font-extrabold leading-[0.8] tracking-[-0.05em] whitespace-nowrap" style={{ fontSize: 'min(15.5vw, 22vh)' }}>
           {site.name}
           <span className="text-accent">.</span>
         </h2>

@@ -8,8 +8,9 @@ export default function AboutIntro() {
     <section id="about-intro" className="relative bg-paper text-ink section-pad px-gutter overflow-hidden">
       {/* Numbered header */}
       <div className="grid-12 hairline-b pb-4 mb-12 md:mb-20 items-baseline">
+        <span className="swiss-num text-accent col-span-2 md:col-span-1">01</span>
         <span className="eyebrow col-span-6" data-reveal>{about.label}</span>
-        <span className="eyebrow text-muted col-span-6 text-right">Indonesia</span>
+        <span className="eyebrow text-subtle col-span-4 md:col-span-5 text-right">01 / 06</span>
       </div>
 
       <div className="grid-12 gap-y-10 items-start">

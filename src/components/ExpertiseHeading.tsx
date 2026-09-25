@@ -27,7 +27,8 @@ export default function ExpertiseHeading() {
       {/* Numbered header */}
       <div className="grid-12 hairline-b pb-4 mb-14 md:mb-20 items-baseline relative z-[2]">
         <span className="swiss-num text-accent col-span-2 md:col-span-1">02</span>
-        <span className="reveal-line eyebrow inline-block col-span-10" data-reveal>{expertiseHeading.label}</span>
+        <span className="reveal-line eyebrow inline-block col-span-6" data-reveal>{expertiseHeading.label}</span>
+        <span className="eyebrow on-ink-subtle col-span-4 md:col-span-5 text-right">02 / 06</span>
       </div>
 
       {/* Poster headline */}
