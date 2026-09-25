@@ -53,7 +53,8 @@ export default function Services() {
           {services.map((svc) => (
             <div
               key={svc.title}
-              className="service-panel bg-paper text-ink border-b border-r border-ink/15 p-5 md:p-7 flex flex-col justify-between overflow-hidden relative cursor-pointer group hover:bg-ink hover:text-paper transition-colors duration-300"
+              className="service-panel bg-paper text-ink border-b border-ink/15 p-5 md:p-7 flex flex-col justify-between overflow-hidden relative cursor-pointer group hover:bg-ink hover:text-paper transition-colors duration-300"
+              style={{ boxShadow: '1px 0 0 0 color-mix(in srgb, var(--color-ink) 15%, transparent)' }}
             >
               <div>
                 <div className="flex justify-between items-start mb-6">
@@ -73,7 +74,7 @@ export default function Services() {
           ))}
 
           {/* All Services panel — the single red accent block */}
-          <div className="service-panel service-panel-last bg-accent text-paper border-b border-r border-ink/15 p-5 md:p-7 flex flex-col justify-between overflow-hidden relative">
+          <div className="service-panel service-panel-last bg-accent text-paper border-b border-ink/15 p-5 md:p-7 flex flex-col justify-between overflow-hidden relative">
             <div>
               <div className="flex justify-between items-start mb-6">
                 <span className="swiss-num text-4xl md:text-5xl opacity-40 leading-none">+</span>

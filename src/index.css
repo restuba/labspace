@@ -194,9 +194,12 @@ body { margin: 0; overflow-x: clip; }
    ragged-right. Colour is functional (red = index/keyword). No decoration. */
 
 :root {
-  /* Consistent page gutters — the module every section shares. */
+  /* Consistent page gutters — the module every section shares. Column gap is
+     ZERO so a single grid model serves both the overlay and every layout:
+     column lines sit at exact 1/12 divisions, and any width:calc(n/12) lands
+     on them. Spacing between content comes from internal padding, not gaps. */
   --gutter: 1.5rem;
-  --col-gap: 1.5rem;
+  --col-gap: 0px;
   /* Fixed type scale (clamped). Nothing sits outside these steps. */
   --text-display: clamp(3.5rem, 11vw, 12rem);
   --text-h1: clamp(2.5rem, 6vw, 6rem);
@@ -206,7 +209,7 @@ body { margin: 0; overflow-x: clip; }
   --text-caption: 0.75rem;
 }
 @media (min-width: 768px) {
-  :root { --gutter: 2.5rem; --col-gap: 2rem; }
+  :root { --gutter: 2.5rem; }
 }
 
 /* The shared 12-column grid. Every section lays out through this. */
