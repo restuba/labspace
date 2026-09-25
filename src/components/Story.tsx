@@ -59,9 +59,9 @@ export default function Story() {
 
   return (
     <section id="story" ref={wrapperRef} className="story-wrapper relative bg-paper text-ink py-32 md:py-0">
-      <div className="story-sticky sticky top-0 min-h-screen w-full flex flex-col md:flex-row items-stretch px-gutter">
-        {/* Desktop image — height animated by GSAP from 0 → 80vh, hairline frame */}
-        <div className="hidden md:flex w-full md:w-[42%] items-center py-20">
+      <div className="story-sticky sticky top-0 min-h-screen w-full grid-12 items-stretch px-gutter">
+        {/* Desktop image — columns 1–5, height animated by GSAP 0 → 80vh */}
+        <div className="hidden md:flex md:col-span-5 items-center py-20">
           <div ref={imageWrapRef} className="story-image-wrap w-full h-0 overflow-hidden border border-ink/15 grayscale">
             <img
               src={story.image}
@@ -71,12 +71,12 @@ export default function Story() {
           </div>
         </div>
 
-        {/* Text — grid-aligned column */}
-        <div className="w-full md:w-[58%] flex flex-col justify-center md:pl-16 py-20">
-          <div className="grid-12 items-baseline border-b border-ink/15 pb-5 mb-10">
-            <span className="swiss-num text-accent col-span-2 md:col-span-1">05</span>
-            <span className="reveal-line eyebrow inline-block col-span-6" data-reveal>{story.label}</span>
-            <span className="eyebrow text-muted col-span-4 md:col-span-5 text-right hidden md:block">Est. 2019</span>
+        {/* Text — columns 7–12 (column 6 left as a gutter), flush to the grid */}
+        <div className="col-span-12 md:col-start-7 md:col-span-6 flex flex-col justify-center py-20">
+          <div className="flex items-baseline gap-4 border-b border-ink/15 pb-5 mb-10">
+            <span className="swiss-num text-accent">05</span>
+            <span className="reveal-line eyebrow inline-block" data-reveal>{story.label}</span>
+            <span className="eyebrow text-muted ml-auto hidden md:block">Est. 2019</span>
           </div>
           <h2 className="swiss-h1 mb-8">
             {story.titleLines.map(renderLine)}
