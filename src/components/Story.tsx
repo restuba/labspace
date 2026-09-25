@@ -52,20 +52,14 @@ export default function Story() {
     }
   }, { scope: wrapperRef });
   // "em:" prefix → italic
-  const renderLine = (line: string, i: number) => {
-    if (line.startsWith('em:')) {
-      return (
-        <span key={i} className="reveal-line" data-reveal>
-          <em>{line.slice(3)}</em>
-        </span>
-      );
-    }
-    return <span key={i} className="reveal-line" data-reveal>{line}</span>;
-  };
+  // Swiss purist: no italic emphasis — strip the em: marker, set plainly.
+  const renderLine = (line: string, i: number) => (
+    <span key={i} className="reveal-line" data-reveal>{line.startsWith('em:') ? line.slice(3) : line}</span>
+  );
 
   return (
     <section id="story" ref={wrapperRef} className="story-wrapper relative bg-paper text-ink py-32 md:py-0">
-      <div className="story-sticky sticky top-0 min-h-screen w-full flex flex-col md:flex-row items-stretch px-6 md:px-10">
+      <div className="story-sticky sticky top-0 min-h-screen w-full flex flex-col md:flex-row items-stretch px-gutter">
         {/* Desktop image — height animated by GSAP from 0 → 80vh, hairline frame */}
         <div className="hidden md:flex w-full md:w-[42%] items-center py-20">
           <div ref={imageWrapRef} className="story-image-wrap w-full h-0 overflow-hidden border border-ink/15 grayscale">
@@ -79,12 +73,12 @@ export default function Story() {
 
         {/* Text — grid-aligned column */}
         <div className="w-full md:w-[58%] flex flex-col justify-center md:pl-16 py-20">
-          <div className="grid grid-cols-12 gap-4 items-baseline border-b border-ink/15 pb-5 mb-10">
+          <div className="grid-12 items-baseline border-b border-ink/15 pb-5 mb-10">
             <span className="swiss-num text-accent col-span-2 md:col-span-1">05</span>
             <span className="reveal-line eyebrow inline-block col-span-6" data-reveal>{story.label}</span>
             <span className="eyebrow text-muted col-span-4 md:col-span-5 text-right hidden md:block">Est. 2019</span>
           </div>
-          <h2 className="display display-tight text-5xl md:text-[4.6vw] font-bold mb-8">
+          <h2 className="swiss-h1 mb-8">
             {story.titleLines.map(renderLine)}
           </h2>
 

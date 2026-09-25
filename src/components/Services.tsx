@@ -38,8 +38,8 @@ export default function Services() {
 
   return (
     <section id="services" ref={wrapperRef} className="services-wrapper relative bg-paper text-ink">
-      <div className="services-sticky sticky top-0 h-screen w-full flex flex-col justify-center px-6 md:px-10 py-8">
-        <div className="grid grid-cols-12 gap-4 items-baseline border-b border-ink/15 pb-5 mb-6 md:mb-8">
+      <div className="services-sticky sticky top-0 h-screen w-full flex flex-col justify-center px-gutter py-8">
+        <div className="grid-12 items-baseline border-b border-ink/15 pb-5 mb-6 md:mb-8">
           <span className="swiss-num text-accent col-span-2 md:col-span-1">04</span>
           <span className="eyebrow col-span-6 md:col-span-7">Toolkit</span>
           <span className="eyebrow text-muted col-span-4 text-right hidden md:block">What it&apos;s built with</span>
@@ -55,7 +55,7 @@ export default function Services() {
                 <div className="flex justify-between items-start mb-6">
                   <span className="swiss-num text-4xl md:text-5xl text-muted leading-none group-hover:text-accent transition-colors duration-300">{svc.index.replace(/[()]/g, '')}</span>
                 </div>
-                <h3 className="display text-2xl md:text-3xl font-bold whitespace-nowrap mb-4">
+                <h3 className="swiss-h2 whitespace-nowrap mb-4">
                   {svc.title}
                 </h3>
                 <div className="service-line w-full h-px bg-current opacity-15 mb-4" />
@@ -75,7 +75,7 @@ export default function Services() {
                 <span className="swiss-num text-4xl md:text-5xl opacity-40 leading-none">+</span>
                 <span className="text-2xl">↗</span>
               </div>
-              <h3 className="display text-2xl md:text-3xl font-bold whitespace-nowrap">Always adding</h3>
+              <h3 className="swiss-h2 whitespace-nowrap">Always adding</h3>
               <div className="w-full h-px bg-paper/30 my-4" />
             </div>
             <div className="service-desc">

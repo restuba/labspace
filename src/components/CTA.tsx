@@ -92,19 +92,19 @@ export default function CTA() {
   }, { scope: sectionRef });
 
   return (
-    <section id="cta" ref={sectionRef} className="dark-section py-32 md:py-48 px-6 md:px-10 bg-ink text-paper relative overflow-hidden">
+    <section id="cta" ref={sectionRef} className="dark-section py-32 md:py-48 px-gutter bg-ink text-paper relative overflow-hidden">
       <div ref={glowRef} className="hidden" aria-hidden="true" />
 
-      <div className="grid grid-cols-12 gap-4 items-baseline border-b border-paper/20 pb-5 mb-14 md:mb-20 relative z-10">
+      <div className="grid-12 items-baseline border-b border-paper/20 pb-5 mb-14 md:mb-20 relative z-10">
         <span className="swiss-num text-accent col-span-2 md:col-span-1">06</span>
         <span className="eyebrow col-span-6 md:col-span-7">Contact</span>
         <span className="eyebrow text-muted col-span-4 text-right">Open to ideas</span>
       </div>
 
-      <div className="relative z-10 grid grid-cols-12 gap-4">
+      <div className="relative z-10 grid-12">
         <div className="col-span-12 md:col-span-11">
-          {/* Headline — flush-left, tight, sentence case */}
-          <h2 className="display display-tight text-[13vw] md:text-[9vw] font-bold">
+          {/* Headline — flush-left, tight */}
+          <h2 className="swiss-display font-bold">
             {cta.line1.map((line, i) => (
               <span key={i} className="reveal-line" data-reveal>{line}</span>
             ))}

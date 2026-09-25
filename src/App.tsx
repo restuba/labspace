@@ -105,7 +105,16 @@ export default function App() {
       )}
 
       <CustomCursor />
-      <div className="grain-overlay" aria-hidden="true" />
+
+      {/* Global 12-column grid overlay — the visible modular system */}
+      <div className="grid-overlay" aria-hidden="true">
+        <div className="grid-overlay-inner">
+          {Array.from({ length: 12 }).map((_, i) => (
+
+            <span key={i} />
+          ))}
+        </div>
+      </div>
 
       <div id="page-wrapper">
         <Header />

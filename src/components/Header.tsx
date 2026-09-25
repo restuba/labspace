@@ -22,7 +22,7 @@ export default function Header() {
   return (
     <header
       id="main-header"
-      className="fixed top-0 left-0 w-full h-[72px] px-6 md:px-10 flex items-center justify-between z-[100]"
+      className="fixed top-0 left-0 w-full h-[72px] px-gutter flex items-center justify-between z-[100]"
       style={{ transform: 'translateY(-102%)' }}
     >
       <div className="header-bg absolute inset-0 bg-paper/85 backdrop-blur-xl hairline-b transition-colors duration-700" />

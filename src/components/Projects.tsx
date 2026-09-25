@@ -149,9 +149,9 @@ export default function Projects() {
 
   return (
     <section id="projects" ref={wrapperRef} className="project-wrapper relative bg-paper text-ink">
-      <div className="project-sticky sticky top-0 h-screen w-full flex flex-col px-6 md:px-10 pt-24 pb-6">
+      <div className="project-sticky sticky top-0 h-screen w-full flex flex-col px-gutter pt-24 pb-6">
         {/* Numbered section header on a hairline */}
-        <div className="w-full grid grid-cols-12 gap-4 items-baseline mb-4 hairline-b pb-4">
+        <div className="w-full grid-12 items-baseline mb-4 hairline-b pb-4">
           <span className="swiss-num text-accent col-span-2 md:col-span-1">03</span>
           <h2 className="eyebrow col-span-6 md:col-span-7">Experiments</h2>
           <div className="project-counter col-span-4 text-right swiss-num text-sm">
@@ -200,7 +200,7 @@ export default function Projects() {
                       ))}
                     </div>
                   </div>
-                  <h3 className="project-title display text-4xl md:text-6xl font-bold leading-[0.95] mb-6">
+                  <h3 className="project-title swiss-h1 mb-6">
                     {p.title}
                   </h3>
                   <div className="project-desc">

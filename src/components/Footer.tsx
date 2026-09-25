@@ -28,24 +28,24 @@ export default function Footer() {
   }, { scope: footerRef });
 
   return (
-    <footer ref={footerRef} className="dark-section bg-ink text-paper/70 px-6 md:px-10 pt-16 md:pt-24 pb-8" data-section-reveal>
+    <footer ref={footerRef} className="dark-section bg-ink text-paper/70 px-gutter pt-16 md:pt-24 pb-8" data-section-reveal>
       {/* Info grid — aligned to the 12-column system */}
-      <div className="grid grid-cols-2 md:grid-cols-12 gap-x-4 gap-y-8 border-t border-paper/20 pt-10 mb-16 md:mb-24" data-section-reveal-item>
-        <div className="md:col-span-3">
+      <div className="grid-12 gap-y-8 border-t border-paper/20 pt-10 mb-16 md:mb-24" data-section-reveal-item>
+        <div className="col-span-6 md:col-span-3">
           <span className="eyebrow text-muted block mb-3">Name</span>
           <p className="text-sm text-paper">{footer.personal.name}</p>
         </div>
-        <div className="md:col-span-3">
+        <div className="col-span-6 md:col-span-3">
           <span className="eyebrow text-muted block mb-3">Location</span>
           <p className="text-sm text-paper">{footer.personal.location}</p>
         </div>
-        <div className="md:col-span-3">
+        <div className="col-span-6 md:col-span-3">
           <span className="eyebrow text-muted block mb-3">Email</span>
           <a href={`mailto:${footer.personal.email}`} className="text-sm footer-link text-paper inline-block" data-cursor="Email">
             {footer.personal.email}
           </a>
         </div>
-        <div className="md:col-span-3">
+        <div className="col-span-6 md:col-span-3">
           <span className="eyebrow text-muted block mb-3">Social</span>
           <ul className="flex flex-col gap-1.5 text-sm">
             {footer.social.map((item) => (
@@ -69,7 +69,7 @@ export default function Footer() {
         </h2>
       </div>
 
-      <div className="border-t border-paper/20 pt-6 grid grid-cols-12 gap-4 items-baseline" data-section-reveal-item>
+      <div className="border-t border-paper/20 pt-6 grid-12 items-baseline" data-section-reveal-item>
         <span className="eyebrow text-muted col-span-12 md:col-span-6">
           &copy;
           {' '}
