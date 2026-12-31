@@ -2,7 +2,7 @@
 // the build fetches it from the API instead, and only this file changes.
 import { seed } from '@labspace/content/seed';
 
-export type { CaseStudy } from '@labspace/content';
+export type { CaseStudy, Project } from '@labspace/content';
 
 export const {
   site, hero, about, projects, expertiseHeading, services, story, cta, footer,

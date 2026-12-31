@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { services } from '../data';
+import { folio } from '../lib/folio';
 
 export default function Services() {
   const wrapperRef = useRef<HTMLElement>(null);
@@ -50,7 +51,7 @@ export default function Services() {
         </div>
 
         <div className="services-list flex flex-col md:flex-row w-full flex-1 max-h-[68vh] border-t border-ink/15">
-          {services.map((svc) => (
+          {services.map((svc, i) => (
             <div
               key={svc.title}
               className="service-panel bg-paper text-ink border-b border-ink/15 p-5 md:p-7 flex flex-col justify-between overflow-hidden relative cursor-pointer group hover:bg-ink hover:text-paper transition-colors duration-300"
@@ -58,7 +59,7 @@ export default function Services() {
             >
               <div>
                 <div className="flex justify-between items-start mb-6">
-                  <span className="swiss-figure text-muted leading-none group-hover:text-accent transition-colors duration-300" style={{ fontSize: 'clamp(3.5rem, 6vw, 6rem)' }}>{svc.index.replace(/[()]/g, '')}</span>
+                  <span className="swiss-figure text-muted leading-none group-hover:text-accent transition-colors duration-300" style={{ fontSize: 'clamp(3.5rem, 6vw, 6rem)' }}>{folio(i)}</span>
                 </div>
                 <h3 className="swiss-h2 whitespace-nowrap mb-4">
                   {svc.title}

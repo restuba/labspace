@@ -1,15 +1,28 @@
 import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { projects, type CaseStudy } from '../data';
+import { projects, type CaseStudy, type Project } from '../data';
+import { folio } from '../lib/folio';
 import EditorMockup from './EditorMockup';
 import ProjectModal from './ProjectModal';
 
 interface ModalState {
   caseStudy: CaseStudy;
+  /** Display number of the project, e.g. '01'. */
+  number: string;
   /** Viewport point where the user clicked — the circular reveal grows from here. */
   origin: { x: number; y: number };
 }
+
+// What clicking a card does: open its case study, follow its link, or nothing
+// at all (client work without a public link).
+const ctaOf = (p: Project) => {
+  if (p.caseStudy) return { cursor: 'Read ↗', label: 'Read teardown' };
+  if (p.href) return { cursor: 'View ↗', label: 'Visit build' };
+  return null;
+};
+
+const projectCards = projects.map((p, i) => ({ p, number: folio(i), cta: ctaOf(p) }));
 
 export default function Projects() {
   const wrapperRef = useRef<HTMLElement>(null);
@@ -22,10 +35,11 @@ export default function Projects() {
   const openCaseStudy = (
     e: React.MouseEvent<HTMLAnchorElement>,
     study: CaseStudy | undefined,
+    number: string,
   ) => {
     if (!study) return;
     e.preventDefault();
-    setModal({ caseStudy: study, origin: { x: e.clientX, y: e.clientY } });
+    setModal({ caseStudy: study, number, origin: { x: e.clientX, y: e.clientY } });
   };
 
   useGSAP(() => {
@@ -169,15 +183,16 @@ export default function Projects() {
 
         {/* Card stack — top hairline only; cards snap to the page grid */}
         <div className="project-stack relative flex-1 w-full overflow-hidden border-t border-ink/15 bg-paper">
-          {projects.map((p, i) => (
+          {projectCards.map(({ p, number, cta }, i) => (
+            // Without an href the anchor is a placeholder: not focusable, not a link.
             <a
-              key={p.index}
+              key={p.slug}
               href={p.href}
-              target={p.caseStudy ? undefined : '_blank'}
-              rel={p.caseStudy ? undefined : 'noopener noreferrer'}
-              onClick={(e) => openCaseStudy(e, p.caseStudy)}
-              data-cursor={p.caseStudy ? 'Read ↗' : 'View ↗'}
-              className="project-card absolute inset-0 grid-12 overflow-hidden cursor-pointer group bg-paper"
+              target={p.href && !p.caseStudy ? '_blank' : undefined}
+              rel={p.href && !p.caseStudy ? 'noopener noreferrer' : undefined}
+              onClick={(e) => openCaseStudy(e, p.caseStudy, number)}
+              data-cursor={cta?.cursor}
+              className={`project-card absolute inset-0 grid-12 overflow-hidden group bg-paper ${cta ? 'cursor-pointer' : ''}`}
               style={{ zIndex: (projects.length - i) * 10 }}
             >
               {/* Info — columns 1–5, flush to the page grid (no left padding) */}
@@ -186,7 +201,7 @@ export default function Projects() {
                   {/* Giant folio + tags */}
                   <div className="flex items-start justify-between mb-6">
                     <span className="swiss-figure block text-accent" style={{ fontSize: 'clamp(4.5rem, 9vw, 9rem)' }}>
-                      {p.index}
+                      {number}
                     </span>
                     <div className="flex flex-col items-end gap-1 max-w-[55%] pt-2">
                       {p.tags.map((tag) => (
@@ -206,12 +221,14 @@ export default function Projects() {
                     <p className="swiss-justify text-sm md:text-base on-paper-body leading-relaxed max-w-sm">{p.description}</p>
                   </div>
                 </div>
-                <div className="project-cta flex items-center gap-3 pt-6 hairline">
-                  <span className="eyebrow text-ink group-hover:text-accent transition-colors duration-300">
-                    {p.caseStudy ? 'Read teardown' : 'Visit build'}
-                  </span>
-                  <span className="text-sm text-ink group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
-                </div>
+                {cta && (
+                  <div className="project-cta flex items-center gap-3 pt-6 hairline">
+                    <span className="eyebrow text-ink group-hover:text-accent transition-colors duration-300">
+                      {cta.label}
+                    </span>
+                    <span className="text-sm text-ink group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
+                  </div>
+                )}
               </div>
 
               {/* Media — columns 6–12, hairline divider on the column line */}
@@ -236,6 +253,7 @@ export default function Projects() {
       {modal && (
         <ProjectModal
           caseStudy={modal.caseStudy}
+          number={modal.number}
           origin={modal.origin}
           onClose={() => setModal(null)}
         />

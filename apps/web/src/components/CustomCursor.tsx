@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
-const INTERACTIVE = 'a, button, [data-magnetic], [data-cursor]';
+// `a[href]`, not `a`: an anchor without href is not a link (e.g. a project
+// card with nothing to open), so it gets no hover state.
+const INTERACTIVE = 'a[href], button, [data-magnetic], [data-cursor]';
 
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);

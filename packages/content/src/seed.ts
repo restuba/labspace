@@ -35,7 +35,6 @@ const about: About = {
 // Architecture teardown shown in a modal when the Tatalaku card is opened.
 const tatalaku: CaseStudy = {
   label: 'Teardown',
-  index: '01',
   title: 'Tatalaku',
   tagline: 'A Notion-like workspace where every paragraph, heading, and list is a block you can rearrange.',
   liveHref: 'https://tatalaku.up.railway.app/login',
@@ -43,17 +42,14 @@ const tatalaku: CaseStudy = {
   // Architecture story — the reason this one is a case study, not just a card.
   architecture: [
     {
-      index: '(01)',
       title: 'Monorepo, one source of truth',
       body: 'pnpm workspaces tie a Next.js 15 web app and an Express + MongoDB API together. Domain types live once in a shared package as Zod schemas, so the same validation guards both the client form and the server route.',
     },
     {
-      index: '(02)',
       title: 'A block editor with Tiptap',
       body: 'The writing surface is built on Tiptap — content is modelled as blocks rather than a flat string, so headings, lists, and paragraphs can be reordered and restyled without losing state.',
     },
     {
-      index: '(03)',
       title: 'Auth that stays out of the way',
       body: 'JWT access tokens pair with a refresh token kept in an httpOnly cookie, and a Next.js middleware gates the workspace routes — sessions persist across reloads without exposing tokens to scripts.',
     },
@@ -69,7 +65,6 @@ const tatalaku: CaseStudy = {
 const projects: Project[] = [
   {
     slug: 'tatalaku',
-    index: '01',
     title: 'Tatalaku',
     tags: ['Next.js 15', 'Tiptap', 'Monorepo'],
     description: 'A Notion-like collaborative workspace built around a block-based editor. Architected as a pnpm monorepo — Next.js 15 web app, Express + MongoDB API, and Zod schemas shared across the stack.',
@@ -79,14 +74,12 @@ const projects: Project[] = [
     // and opens the modal.
     href: 'https://tatalaku.up.railway.app/login',
     caseStudy: tatalaku,
-    // ponytail: no product screenshot yet — the card renders the built-in
-    // <EditorMockup/>. Drop a real image path here to override later.
-    image: '',
+    // No product screenshot yet, so no `image`: the card renders the built-in
+    // <EditorMockup/>. Add an image path here to override it later.
     imageAlt: 'Tatalaku',
   },
   {
     slug: 'cuplikan',
-    index: '02',
     title: 'Cuplikan',
     tags: ['React.js', 'Tailwind', 'TMDB API'],
     description: 'A web application built with React.js and Tailwind CSS, utilizing the public API from api.themoviedb.org to display movie and TV show data.',
@@ -97,37 +90,32 @@ const projects: Project[] = [
     href: 'https://cuplikan-netflix.vercel.app/',
   },
   {
+    // Client work without a public link: no `href`, so the card is not a link.
     slug: 'alteacare-lite',
-    index: '03',
     title: 'AlteaCare Lite',
     tags: ['Healthcare', '2022 - 2023'],
     description: 'Teleconsultation, doctor appointment, and booking lab web app built with Next.js, Tailwind, TypeScript, Redux Toolkit, and PWA.',
     mediaBg: '#F0F0F0',
     image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2000&auto=format&fit=crop',
     imageAlt: 'AlteaCare Lite',
-    href: '#',
   },
   {
     slug: 'wadhbank',
-    index: '04',
     title: 'Wadhbank',
     tags: ['Digital Banking', '2022'],
     description: 'A shariah digital banking platform consisting of landing page and dashboard, built with Next.js and TypeScript.',
     mediaBg: '#F0F0F0',
     image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2000&auto=format&fit=crop',
     imageAlt: 'Wadhbank',
-    href: '#',
   },
   {
     slug: 'alphaveritas',
-    index: '05',
     title: 'Alphaveritas',
     tags: ['Ad Tech', '2021'],
     description: 'A multiple advertisement management dashboard integrating Facebook Ads API and Twitter Ads API, built with React.js.',
     mediaBg: '#F0F0F0',
     image: 'https://images.unsplash.com/photo-1621504450181-5d356f61d307?q=80&w=2000&auto=format&fit=crop',
     imageAlt: 'Alphaveritas',
-    href: '#',
   },
 ];
 
@@ -139,22 +127,18 @@ const expertiseHeading: ExpertiseHeading = {
 const services: Service[] = [
   {
     title: 'Core',
-    index: '(01)',
     items: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Nuxt.js', 'React Native'],
   },
   {
     title: 'State & API',
-    index: '(02)',
     items: ['Redux', 'Context API', 'REST API', 'GraphQL'],
   },
   {
     title: 'Styling',
-    index: '(03)',
     items: ['Tailwind', 'Styled Components', 'SCSS/SASS', 'MaterialUI', 'Ant Design'],
   },
   {
     title: 'Tools',
-    index: '(04)',
     items: ['Git', 'Turborepo', 'Electron.js', 'PWA'],
   },
 ];
