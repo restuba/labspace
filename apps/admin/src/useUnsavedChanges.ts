@@ -1,10 +1,17 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useBeforeUnload, useBlocker } from 'react-router';
 
 // Asks before leaving a page with unsaved edits: a confirm dialog for links
 // inside the dashboard, the browser's own prompt for closing or reloading.
+// Returns allowLeave(), for navigating away right after a successful save
+// (the form only reports itself clean on the next render).
 export const useUnsavedChanges = (dirty: boolean) => {
-  const blocker = useBlocker(dirty);
+  const dirtyRef = useRef(dirty);
+  useEffect(() => {
+    dirtyRef.current = dirty;
+  }, [dirty]);
+
+  const blocker = useBlocker(useCallback(() => dirtyRef.current, []));
 
   useEffect(() => {
     if (blocker.state !== 'blocked') return;
@@ -14,6 +21,10 @@ export const useUnsavedChanges = (dirty: boolean) => {
   }, [blocker]);
 
   useBeforeUnload(useCallback((event: BeforeUnloadEvent) => {
-    if (dirty) event.preventDefault();
-  }, [dirty]));
+    if (dirtyRef.current) event.preventDefault();
+  }, []));
+
+  return useCallback(() => {
+    dirtyRef.current = false;
+  }, []);
 };

@@ -6,6 +6,8 @@ import Layout from './pages/Layout';
 import Loading from './pages/Loading';
 import Login from './pages/Login';
 import RouteError from './pages/RouteError';
+import ProjectEditor from './pages/ProjectEditor';
+import Projects from './pages/Projects';
 import SectionEditor from './pages/SectionEditor';
 import Sections from './pages/Sections';
 import { isSectionName } from './sections';
@@ -79,6 +81,23 @@ export const router = createBrowserRouter([
           if (!isSectionName(name)) throw new Response('Not found', { status: 404 });
           const content = await api<Content>('/content');
           return { name, value: content[name] };
+        },
+      },
+      {
+        path: 'projects', Component: Projects, ErrorBoundary: RouteError, loader: () => api<Content>('/content'),
+      },
+      // A static segment wins over :slug, which is why the form reserves 'new'.
+      { path: 'projects/new', Component: ProjectEditor, ErrorBoundary: RouteError },
+      {
+        path: 'projects/:slug',
+        Component: ProjectEditor,
+        ErrorBoundary: RouteError,
+        loader: async ({ params }) => {
+          const { projects } = await api<Content>('/content');
+          const project = projects.find(({ slug }) => slug === params.slug);
+          // eslint-disable-next-line @typescript-eslint/only-throw-error -- React Router expects a thrown Response for HTTP errors
+          if (!project) throw new Response('Not found', { status: 404 });
+          return { project };
         },
       },
     ],

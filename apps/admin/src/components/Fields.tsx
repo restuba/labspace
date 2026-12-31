@@ -1,11 +1,13 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import {
   Controller, get, useFieldArray, useFormContext,
 } from 'react-hook-form';
+import type {
+  Field, ListField as ListSpec, OptionalField as OptionalSpec, SimpleField,
+} from '../fields';
 import {
   dropEmptyLines, emptyItem, linesToText, pad, textToLines,
 } from '../forms';
-import type { Field, ListField as ListSpec, SimpleField } from '../sections';
 
 // Renders the fields of a section (or of one list item) from its config.
 
@@ -113,6 +115,60 @@ function LinesField({ field, path }: Props) {
   );
 }
 
+function ColorField({ field, path }: Props) {
+  const { register, watch } = useFormContext();
+  const value = watch(path) as string | undefined;
+  return (
+    <div>
+      <label htmlFor={path} className="block">
+        <span className="eyebrow text-muted">{field.label}</span>
+        <span className="mt-2 flex items-center gap-3">
+          <input
+            id={path}
+            type="color"
+            aria-invalid={useInvalid(path)}
+            aria-describedby={`${path}-note`}
+            {...register(path)}
+            className="h-10 w-16 cursor-pointer border border-ink/20 bg-transparent p-0"
+          />
+          <span className="swiss-num text-sm text-muted">{value?.toUpperCase()}</span>
+        </span>
+      </label>
+      <Note path={path} hint={field.hint} />
+    </div>
+  );
+}
+
+interface OptionalProps {
+  field: OptionalSpec;
+  path: string;
+  renderFields: (prefix: string) => ReactNode;
+}
+
+// A checkbox that adds or removes a nested object. Unticking keeps what was
+// typed, so ticking again brings it back instead of starting over.
+function OptionalField({ field, path, renderFields }: OptionalProps) {
+  const { getValues, setValue, watch } = useFormContext();
+  const present = watch(path) !== undefined;
+  const kept = useRef<unknown>(undefined);
+
+  const toggle = (on: boolean) => {
+    if (!on) kept.current = getValues(path);
+    setValue(path, on ? (kept.current ?? emptyItem(field.fields)) : undefined, { shouldDirty: true });
+  };
+
+  return (
+    <fieldset className="space-y-8 border-t border-ink/15 pt-6">
+      <legend className="sr-only">{field.label}</legend>
+      <label htmlFor={path} className="flex items-center gap-3">
+        <input id={path} type="checkbox" checked={present} onChange={(event) => toggle(event.target.checked)} className="h-4 w-4 accent-accent" />
+        <span className="eyebrow">{field.label}</span>
+      </label>
+      {present && renderFields(path)}
+    </fieldset>
+  );
+}
+
 interface ListProps {
   field: ListSpec;
   path: string;
@@ -163,6 +219,17 @@ export default function Fields({ fields, prefix = '' }: { fields: Field[]; prefi
             return <TextAreaField key={path} field={field} path={path} />;
           case 'lines':
             return <LinesField key={path} field={field} path={path} />;
+          case 'color':
+            return <ColorField key={path} field={field} path={path} />;
+          case 'optional':
+            return (
+              <OptionalField
+                key={path}
+                field={field}
+                path={path}
+                renderFields={(nested) => <Fields fields={field.fields} prefix={nested} />}
+              />
+            );
           case 'list':
             return (
               <ListField
