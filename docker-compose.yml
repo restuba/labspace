@@ -38,6 +38,7 @@ services:
       - /app/node_modules
       - /app/apps/web/node_modules
       - /app/apps/api/node_modules
+      - /app/apps/admin/node_modules
       - /app/packages/content/node_modules
 
   # ─── DATABASE (untuk apps/api) ───

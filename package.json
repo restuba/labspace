@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "pnpm --filter @labspace/web dev",
     "dev:api": "pnpm --filter @labspace/api dev",
+    "dev:admin": "pnpm --filter @labspace/admin dev",
     "build": "pnpm -r build",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",

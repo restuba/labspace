@@ -3,9 +3,9 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import { configs, plugins } from 'eslint-config-airbnb-extended';
 
-// One config for the whole monorepo. React rules are scoped to apps/web with
-// `files` + `extends`; everything else applies to every package.
-const web = ['apps/web/**'];
+// One config for the whole monorepo. React rules are scoped to the React apps
+// with `files` + `extends`; everything else applies to every package.
+const reactApps = ['apps/web/**', 'apps/admin/**'];
 
 export default defineConfig([
   globalIgnores(['**/dist', 'reference/**', 'figma-plugin/**']),
@@ -17,13 +17,13 @@ export default defineConfig([
   plugins.importX,
   ...configs.base.recommended,
   {
-    files: web,
+    files: reactApps,
     extends: [plugins.react, plugins.reactHooks, plugins.reactA11y, configs.react.recommended],
   },
   plugins.typescriptEslint,
   ...configs.base.typescript,
   {
-    files: web,
+    files: reactApps,
     extends: [configs.react.typescript, reactRefresh.configs.vite],
   },
   {
@@ -36,7 +36,7 @@ export default defineConfig([
     },
   },
   {
-    files: web,
+    files: reactApps,
     rules: {
       'react/no-array-index-key': 'off',
       // React 19 drops defaultProps on function components; defaults live in
@@ -45,7 +45,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['apps/web/**/*.{jsx,tsx}'],
+    files: ['apps/{web,admin}/**/*.{jsx,tsx}'],
     rules: {
       'react/jsx-uses-react': 'off',
       'react/react-in-jsx-scope': 'off',

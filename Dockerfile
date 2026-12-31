@@ -26,7 +26,9 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/
 COPY apps/api/package.json apps/api/
+COPY apps/admin/package.json apps/admin/
 COPY packages/content/package.json packages/content/
+COPY packages/theme/package.json packages/theme/
 RUN pnpm install --frozen-lockfile
 
 # Baru salin sisa kode, lalu build app web. Hasilnya ada di /app/apps/web/dist.
