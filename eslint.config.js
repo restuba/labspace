@@ -4,7 +4,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import { configs, plugins } from 'eslint-config-airbnb-extended';
 
 export default defineConfig([
-  globalIgnores(['dist', 'reference/**']),
+  globalIgnores(['dist', 'reference/**', 'figma-plugin/**']),
   {
     name: 'js/recommended',
     ...js.configs.recommended,
@@ -28,6 +28,9 @@ export default defineConfig([
       'consistent-return': 'off',
       'import/prefer-default-export': 'off',
       'import-x/prefer-default-export': 'off',
+      // React 19 drops defaultProps on function components; defaults live in
+      // the destructured params instead (see Logo.tsx).
+      'react/require-default-props': ['error', { functions: 'defaultArguments' }],
     },
   },
   {

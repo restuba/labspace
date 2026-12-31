@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # ponytail: the repo has no lockfile (see Dockerfile), so installs are not
+      # reproducible and can't be cached. Switch to `pnpm install --frozen-lockfile`
+      # once the monorepo restructure adds pnpm-lock.yaml.
+      - run: npm install
+      - run: npm run lint
+      # `build` runs `tsc -b` first, so this is also the typecheck.
+      - run: npm run build
