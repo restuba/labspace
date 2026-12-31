@@ -1,6 +1,7 @@
 import { serve } from '@hono/node-server';
 import { MongoClient } from 'mongodb';
 import { createApp } from './app.ts';
+import { createAuthStore } from './auth/store.ts';
 import { createContentRepository } from './content/repository.ts';
 import { loadEnv } from './env.ts';
 
@@ -11,7 +12,10 @@ await client.connect();
 
 // The database name comes from the path of MONGODB_URI.
 const db = client.db();
-await createContentRepository(db).ensureIndexes();
+await Promise.all([
+  createContentRepository(db).ensureIndexes(),
+  createAuthStore(db).ensureIndexes(),
+]);
 const app = createApp({ db });
 
 const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {

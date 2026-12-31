@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env --experimental-strip-types --watch src/index.ts",
     "seed": "node --env-file-if-exists=.env --experimental-strip-types src/seed.ts",
+    "create-admin": "node --env-file-if-exists=.env --experimental-strip-types src/create-admin.ts",
     "typecheck": "tsc",
     "test": "vitest run"
   },
