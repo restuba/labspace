@@ -10,6 +10,7 @@ WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/
+COPY packages/content/package.json packages/content/
 RUN pnpm install --frozen-lockfile
 
 # Kode sumber TIDAK di-COPY di sini — nanti kita "mount" dari laptop lewat

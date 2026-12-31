@@ -14,15 +14,18 @@ WORKDIR /app
 # "packageManager" di package.json root, jadi sama persis dengan laptop & CI.
 RUN corepack enable
 
-# Salin file manifest SAJA dulu: package.json root + tiap app, lockfile, dan
-# daftar workspace. Selama file-file ini tidak berubah, Docker memakai cache
-# layer install di bawah dan tidak install ulang.
+# Salin file manifest SAJA dulu: package.json root + tiap workspace package,
+# lockfile, dan daftar workspace. Selama file-file ini tidak berubah, Docker
+# memakai cache layer install di bawah dan tidak install ulang.
+# ponytail: satu baris COPY per package. Kalau package makin banyak, ganti
+# dengan `pnpm fetch` (cukup lockfile) lalu `pnpm install --offline`.
 # Lockfile pnpm AMAN di-copy walau di-generate di Mac: pnpm mencatat binary
 # native untuk semua OS (termasuk linux-arm64-musl untuk Rolldown/Vite 8),
 # lalu hanya memasang yang cocok dengan OS container. npm tidak begitu
 # (npm bug #4828), makanya dulu lockfile npm sengaja tidak di-copy.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/
+COPY packages/content/package.json packages/content/
 RUN pnpm install --frozen-lockfile
 
 # Baru salin sisa kode, lalu build app web. Hasilnya ada di /app/apps/web/dist.
