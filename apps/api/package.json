@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "node --env-file-if-exists=.env --experimental-strip-types --watch src/index.ts",
+    "seed": "node --env-file-if-exists=.env --experimental-strip-types src/seed.ts",
     "typecheck": "tsc",
     "test": "vitest run"
   },
   "dependencies": {
     "@hono/node-server": "^2.2.0",
+    "@labspace/content": "workspace:*",
     "hono": "^5.0.7",
     "mongodb": "^7.10.1",
     "zod": "^4.6.7"

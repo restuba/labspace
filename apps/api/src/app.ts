@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import type { Db } from 'mongodb';
+import { createContentRepository } from './content/repository.ts';
 
 interface Deps {
   db: Db;
@@ -9,6 +10,7 @@ interface Deps {
 // pass a test database and production passes the real one.
 export const createApp = ({ db }: Deps) => {
   const app = new Hono();
+  const content = createContentRepository(db);
 
   app.get('/health', async (c) => {
     try {
@@ -18,6 +20,9 @@ export const createApp = ({ db }: Deps) => {
       return c.json({ status: 'error', db: 'down' }, 503);
     }
   });
+
+  // Everything the site renders, in one response. The site build fetches this.
+  app.get('/content', async (c) => c.json(await content.getContent()));
 
   return app;
 };
