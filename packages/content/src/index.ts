@@ -2,9 +2,8 @@
 // the API will validate it, and the dashboard will edit it. Types are inferred
 // from the schemas, so the two can never drift apart.
 //
-// ponytail: shape only, no refinements (url, min length) yet. Nothing parses
-// content at runtime until the API exists, so they would go untested. Add them
-// together with the API's input validation and its tests.
+// ponytail: shape only, no refinements (url, min length) yet. They belong with
+// the write endpoints (step 4d), where input is untrusted, and their tests.
 import { z } from 'zod';
 
 export const SiteSchema = z.object({
@@ -27,20 +26,6 @@ export const AboutSchema = z.object({
   lines: z.array(z.string()),
 });
 
-export const ProjectSchema = z.object({
-  index: z.string(),
-  title: z.string(),
-  tags: z.array(z.string()),
-  description: z.string(),
-  mediaBg: z.string(),
-  href: z.string(),
-  // Key into the case-study map. Projects without one just link to `href`.
-  caseStudy: z.string().optional(),
-  // Empty string = no screenshot yet; the card renders a built-in mockup.
-  image: z.string(),
-  imageAlt: z.string(),
-});
-
 export const CaseStudySchema = z.object({
   label: z.string(),
   index: z.string(),
@@ -57,6 +42,25 @@ export const CaseStudySchema = z.object({
     group: z.string(),
     items: z.array(z.string()),
   })),
+});
+
+export const ProjectSchema = z.object({
+  // Stable identity for the API and dashboard; unique in the database.
+  slug: z.string(),
+  index: z.string(),
+  title: z.string(),
+  tags: z.array(z.string()),
+  description: z.string(),
+  // CSS color behind the media column, e.g. '#F0F0F0'. A color, not a Tailwind
+  // class: Tailwind only generates classes it finds in source code, never ones
+  // that arrive from the API.
+  mediaBg: z.string(),
+  href: z.string(),
+  // Projects with a case study open it in a modal; the rest link to `href`.
+  caseStudy: CaseStudySchema.optional(),
+  // Empty string = no screenshot yet; the card renders a built-in mockup.
+  image: z.string(),
+  imageAlt: z.string(),
 });
 
 export const ExpertiseHeadingSchema = z.object({
@@ -96,6 +100,21 @@ export const FooterSchema = z.object({
   })),
 });
 
+// Everything the site renders, in one object. This is what `GET /content`
+// returns and what the site build will fetch.
+export const ContentSchema = z.object({
+  site: SiteSchema,
+  hero: HeroSchema,
+  about: AboutSchema,
+  projects: z.array(ProjectSchema),
+  expertiseHeading: ExpertiseHeadingSchema,
+  services: z.array(ServiceSchema),
+  story: StorySchema,
+  cta: CtaSchema,
+  footer: FooterSchema,
+});
+
+export type Content = z.infer<typeof ContentSchema>;
 export type Site = z.infer<typeof SiteSchema>;
 export type Hero = z.infer<typeof HeroSchema>;
 export type About = z.infer<typeof AboutSchema>;

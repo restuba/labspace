@@ -29,6 +29,9 @@ importers:
       '@hono/node-server':
         specifier: ^2.2.0
         version: 2.2.0(hono@5.0.7)
+      '@labspace/content':
+        specifier: workspace:*
+        version: link:../../packages/content
       hono:
         specifier: ^5.0.7
         version: 5.0.7

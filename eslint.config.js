@@ -52,11 +52,14 @@ export default defineConfig([
     },
   },
   {
-    // Node runs the API's TypeScript directly (type stripping), and Node only
-    // resolves relative imports that spell out the `.ts` extension.
-    files: ['apps/api/**/*.ts'],
+    // Node runs the API's TypeScript directly (type stripping), including the
+    // shared packages it imports, and Node only resolves relative imports that
+    // spell out the `.ts` extension.
+    files: ['apps/api/**/*.ts', 'packages/**/*.ts'],
     rules: {
       'import-x/extensions': ['error', 'ignorePackages', { ts: 'always' }],
+      // Node ESM has no directory imports, so './index.ts' cannot become '.'.
+      'import-x/no-useless-path-segments': ['error', { noUselessIndex: false, commonjs: true }],
     },
   },
 ]);
