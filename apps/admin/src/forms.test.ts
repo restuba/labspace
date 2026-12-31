@@ -1,8 +1,9 @@
 import { seed } from '@labspace/content/seed';
 import { describe, expect, it } from 'vitest';
 import {
-  dropEmptyLines, emptyItem, formPath, formSchema, fromForm, linesToText, textToLines, toForm,
+  dropEmptyLines, emptyItem, formPath, formSchema, fromForm, linesToText, projectFormSchema, textToLines, toForm, toProjectForm,
 } from './forms';
+import { PROJECT_FIELDS } from './projects';
 import { SECTIONS } from './sections';
 
 describe('lines', () => {
@@ -34,10 +35,41 @@ describe('services, the one list section', () => {
   });
 });
 
+describe('project form', () => {
+  it('accepts every seed project as loaded into the form, and leaves empty links out', () => {
+    const parsed = seed.projects.map((project) => projectFormSchema.safeParse(toProjectForm(project)));
+
+    expect(parsed.every((result) => result.success)).toBe(true);
+    const alteacare = parsed[2]?.data;
+    expect(alteacare && 'href' in alteacare ? alteacare.href : undefined).toBeUndefined();
+  });
+
+  it('reserves the slugs that URLs already use', () => {
+    const [tatalaku] = seed.projects;
+    const paths = ['new', 'order'].map((slug) => projectFormSchema.safeParse(toProjectForm({ ...tatalaku, slug })).error?.issues[0]?.path.join('.'));
+
+    expect(paths).toEqual(['slug', 'slug']);
+  });
+
+  it('only names fields that exist on a project with a case study', () => {
+    const [tatalaku] = seed.projects;
+    const form = toProjectForm(tatalaku);
+    const missing = PROJECT_FIELDS.filter((field) => !(field.name in form)).map((field) => field.name);
+    expect(missing).toEqual([]);
+  });
+});
+
 describe('config', () => {
   it('starts a new list item with every field empty', () => {
     const [groups] = SECTIONS.services.fields;
     expect(groups?.kind === 'list' && emptyItem(groups.fields)).toEqual({ title: '', items: [] });
+    // Optional parts start absent; colors start black.
+    expect(emptyItem([
+      { kind: 'color', name: 'bg', label: 'Background' },
+      {
+        kind: 'optional', name: 'extra', label: 'Extra', fields: [],
+      },
+    ])).toEqual({ bg: '#000000' });
   });
 
   it('only names fields that exist in the seed content', () => {

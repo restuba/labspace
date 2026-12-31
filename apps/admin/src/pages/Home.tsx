@@ -24,7 +24,7 @@ export default function Home() {
           {content.projects.map((project, i) => (
             <li key={project.slug} className="grid grid-cols-[3rem_1fr_auto] items-baseline gap-4 border-b border-ink/15 py-3">
               <span className="swiss-num text-muted">{pad(i + 1)}</span>
-              <span className="font-medium">{project.title}</span>
+              <Link to={`/projects/${project.slug}`} className="font-medium transition-colors hover:text-accent">{project.title}</Link>
               <span className="text-sm text-muted">{project.slug}</span>
             </li>
           ))}

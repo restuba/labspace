@@ -1,35 +1,7 @@
 import type { Content } from '@labspace/content';
+import type { Field } from './fields';
 
 export type SectionName = Exclude<keyof Content, 'projects'>;
-
-// How one field is edited. Validation is not configured here: it comes from
-// the section's schema in @labspace/content, the same one the API uses.
-// 'lines' is a list of short strings, edited one per line in a textarea.
-export interface SimpleField {
-  kind: 'text' | 'textarea' | 'lines';
-  name: string;
-  label: string;
-  hint?: string;
-}
-
-// A list of objects; each item gets its own fields and can be moved or removed.
-export interface ListField {
-  kind: 'list';
-  name: string;
-  label: string;
-  item: string;
-  fields: Field[];
-}
-
-// A nested object.
-export interface GroupField {
-  kind: 'group';
-  name: string;
-  label: string;
-  fields: Field[];
-}
-
-export type Field = SimpleField | ListField | GroupField;
 
 interface Section {
   label: string;

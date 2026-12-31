@@ -20,6 +20,12 @@ export default function Layout() {
             >
               Sections
             </NavLink>
+            <NavLink
+              to="/projects"
+              className={({ isActive }) => `eyebrow transition-colors hover:text-accent ${isActive ? 'text-accent' : ''}`}
+            >
+              Projects
+            </NavLink>
           </nav>
           <div className="ml-auto flex items-baseline gap-6">
             <span className="text-sm text-muted">{me.email}</span>
