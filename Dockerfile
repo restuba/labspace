@@ -25,6 +25,7 @@ RUN corepack enable
 # (npm bug #4828), makanya dulu lockfile npm sengaja tidak di-copy.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/
+COPY apps/api/package.json apps/api/
 COPY packages/content/package.json packages/content/
 RUN pnpm install --frozen-lockfile
 

@@ -1,9 +1,10 @@
 # ── docker-compose.yml ───────────────────────────────────────────────
 # docker-compose = cara menjalankan container lewat file config, bukan ketik
-# perintah panjang di terminal. Di sini ada 2 "service" (2 container berbeda):
-#   - web  : versi production (Nginx)
-#   - dev  : versi development (Vite hot-reload)
-# Kamu jalankan salah satu sesuai kebutuhan.
+# perintah panjang di terminal. Di sini ada 3 "service" (3 container berbeda):
+#   - web   : versi production (Nginx)
+#   - dev   : versi development (Vite hot-reload)
+#   - mongo : database untuk apps/api
+# web dan dev dijalankan salah satu sesuai kebutuhan. mongo jalan sendiri.
 
 services:
   # ─── PRODUCTION ───
@@ -36,4 +37,24 @@ services:
       # kosong / beda OS). Ini trik umum & penting.
       - /app/node_modules
       - /app/apps/web/node_modules
+      - /app/apps/api/node_modules
       - /app/packages/content/node_modules
+
+  # ─── DATABASE (untuk apps/api) ───
+  # Jalankan dengan:  docker compose up -d mongo
+  # Connection string: mongodb://localhost:27018/labspace (lihat apps/api/.env.example)
+  mongo:
+    # mongo:7, bukan 8: MongoDB 8 menolak start di kernel Linux 6.19+ (kernel
+    # VM Docker Desktop terbaru), lihat SERVER-121912. Naikkan ke 8 setelah ada
+    # rilis yang memperbaikinya. CI (.github/workflows/ci.yml) ikut versi ini.
+    image: mongo:7
+    ports:
+      # 27018 di laptop, bukan 27017, supaya tidak bentrok dengan MongoDB lain
+      # yang mungkin sudah jalan (misalnya milik Tatalaku).
+      - "27018:27017"
+    volumes:
+      # Named volume: data tetap ada walaupun container-nya dihapus.
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

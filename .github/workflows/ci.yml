@@ -11,6 +11,15 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # Real MongoDB for the API's integration tests. Same version as the
+    # `mongo` service in docker-compose.yml.
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    env:
+      MONGODB_URI: mongodb://localhost:27017
     steps:
       - uses: actions/checkout@v7
       # No `version` input: it reads `packageManager` from package.json.
@@ -21,5 +30,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
-      # `build` runs `tsc -b` first, so this is also the typecheck.
+      # Typechecks the API and the content package. The web app typechecks
+      # inside its `build` (`tsc -b`).
+      - run: pnpm typecheck
       - run: pnpm build
+      - run: pnpm test
