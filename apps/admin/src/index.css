@@ -1,0 +1,17 @@
+@import "tailwindcss";
+/* Same colors and fonts as the site. */
+@import "@labspace/theme/tokens.css";
+
+/* The site's typographic primitives, sized for the dashboard. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@utility swiss-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
