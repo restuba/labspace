@@ -1,14 +1,18 @@
 // ─── SITE CONTENT ────────────────────────────────────────────────────────────
-// Edit this file to update all content across the portfolio.
+// Edit this file to update all content across the portfolio. Each export is
+// typed by its schema in @labspace/content, so `tsc` fails if the shape drifts.
+import type {
+  About, CaseStudy, Cta, ExpertiseHeading, Footer, Hero, Project, Service, Site, Story,
+} from '@labspace/content';
 import cuplikanImg from './assets/images/projects/cuplikan.png';
 
-export const site = {
+export const site: Site = {
   name: 'labspace',
   email: 'resbayuaji@gmail.com',
   location: 'Indonesia',
 };
 
-export const hero = {
+export const hero: Hero = {
   title: 'labspace',
   tagline: 'A playground for ideas — where they get built, broken, and rebuilt. Experiments in interface, motion, and architecture.',
   meta: [
@@ -17,7 +21,7 @@ export const hero = {
   ],
 };
 
-export const about = {
+export const about: About = {
   label: 'Manifesto',
   lines: [
     'A space for experiments — not',
@@ -27,7 +31,7 @@ export const about = {
   ],
 };
 
-export const projects = [
+export const projects: Project[] = [
   {
     index: '01',
     title: 'Tatalaku',
@@ -86,7 +90,7 @@ export const projects = [
   },
 ];
 
-export const tatalaku = {
+export const tatalaku: CaseStudy = {
   label: 'Teardown',
   index: '01',
   title: 'Tatalaku',
@@ -119,7 +123,7 @@ export const tatalaku = {
   ],
 };
 
-export type CaseStudy = typeof tatalaku;
+export type { CaseStudy };
 
 // Keyed lookup so a project card can open its case study in the modal.
 // Add future case studies here and set `caseStudy: '<key>'` on the project.
@@ -127,12 +131,12 @@ export const caseStudies: Record<string, CaseStudy> = {
   tatalaku,
 };
 
-export const expertiseHeading = {
+export const expertiseHeading: ExpertiseHeading = {
   label: 'Toolkit',
   lines: ['Build, break,', 'and rebuild — until', 'it holds.'],
 };
 
-export const services = [
+export const services: Service[] = [
   {
     title: 'Core',
     index: '(01)',
@@ -155,7 +159,7 @@ export const services = [
   },
 ];
 
-export const story = {
+export const story: Story = {
   label: 'Notes',
   titleLines: ['Tinkering,', 'testing, and', 'shipping.'],
   body: 'This is where techniques get tested before they earn their place in real work — animation, architecture, editor internals, cross-platform builds. Some experiments ship. Most just teach a lesson and get archived. All of them start here.',
@@ -163,14 +167,14 @@ export const story = {
   imageAlt: 'Workspace',
 };
 
-export const cta = {
+export const cta: Cta = {
   line1: ['Got an', 'idea worth'],
   scrambleWords: ['breaking', 'testing', 'building', 'trying', 'shipping'],
   ctaLabel: 'Start a thread',
   ctaHref: 'mailto:resbayuaji@gmail.com',
 };
 
-export const footer = {
+export const footer: Footer = {
   personal: {
     location: 'Indonesia',
     email: 'resbayuaji@gmail.com',
