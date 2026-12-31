@@ -51,4 +51,12 @@ export default defineConfig([
       'react/react-in-jsx-scope': 'off',
     },
   },
+  {
+    // Node runs the API's TypeScript directly (type stripping), and Node only
+    // resolves relative imports that spell out the `.ts` extension.
+    files: ['apps/api/**/*.ts'],
+    rules: {
+      'import-x/extensions': ['error', 'ignorePackages', { ts: 'always' }],
+    },
+  },
 ]);
