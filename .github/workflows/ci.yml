@@ -13,13 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # No `version` input: it reads `packageManager` from package.json.
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # ponytail: the repo has no lockfile (see Dockerfile), so installs are not
-      # reproducible and can't be cached. Switch to `pnpm install --frozen-lockfile`
-      # once the monorepo restructure adds pnpm-lock.yaml.
-      - run: npm install
-      - run: npm run lint
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
       # `build` runs `tsc -b` first, so this is also the typecheck.
-      - run: npm run build
+      - run: pnpm build

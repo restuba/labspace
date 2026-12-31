@@ -1,8 +1,10 @@
 # Mirip .gitignore, tapi untuk Docker. File di sini TIDAK ikut dikirim ke build.
 # Tujuannya: build lebih cepat & aman (node_modules host tidak menimpa milik container).
-node_modules
-dist
-dist-ssr
+# "**/" = di folder mana pun. Tanpa itu, hanya folder di root yang diabaikan,
+# dan node_modules milik apps/web ikut terkirim.
+**/node_modules
+**/dist
+**/dist-ssr
 .git
 .gitignore
 .env

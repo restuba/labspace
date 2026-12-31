@@ -10,18 +10,24 @@ FROM node:22-alpine AS build
 # Semua perintah berikutnya dijalankan di dalam folder /app (di dalam container).
 WORKDIR /app
 
-# Salin package.json SAJA — SENGAJA tanpa package-lock.json.
-# Kenapa? Lockfile kamu di-generate di Mac, jadi cuma mencatat binary native
-# untuk Mac. Vite 8 pakai Rolldown yang butuh binary khusus Linux
-# (linux-arm64-musl) di container ini. Kalau lockfile Mac ikut di-copy, npm
-# patuh padanya dan TIDAK memasang binary Linux → build gagal (npm bug #4828).
-# Tanpa lockfile, npm menyusun dependency segar sesuai OS container = Linux.
-COPY package.json ./
-RUN npm install
+# Aktifkan pnpm lewat corepack (bawaan Node). Versinya diambil dari field
+# "packageManager" di package.json root, jadi sama persis dengan laptop & CI.
+RUN corepack enable
 
-# Baru salin sisa kode, lalu build. Hasilnya ada di /app/dist.
+# Salin file manifest SAJA dulu: package.json root + tiap app, lockfile, dan
+# daftar workspace. Selama file-file ini tidak berubah, Docker memakai cache
+# layer install di bawah dan tidak install ulang.
+# Lockfile pnpm AMAN di-copy walau di-generate di Mac: pnpm mencatat binary
+# native untuk semua OS (termasuk linux-arm64-musl untuk Rolldown/Vite 8),
+# lalu hanya memasang yang cocok dengan OS container. npm tidak begitu
+# (npm bug #4828), makanya dulu lockfile npm sengaja tidak di-copy.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/web/package.json apps/web/
+RUN pnpm install --frozen-lockfile
+
+# Baru salin sisa kode, lalu build app web. Hasilnya ada di /app/apps/web/dist.
 COPY . .
-RUN npm run build
+RUN pnpm --filter @labspace/web build
 
 # ─── Tahap 2: SERVE ───
 # Mulai image baru yang bersih: cuma Nginx (web server ringan, ~50MB).
@@ -29,7 +35,7 @@ FROM nginx:alpine
 
 # Ambil HANYA folder dist dari tahap "build" tadi, taruh di folder web Nginx.
 # node_modules & source code tidak ikut → image final tetap ramping.
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 
 # Salin config sebagai TEMPLATE, bukan langsung ke conf.d. Saat container start,
 # nginx:alpine menjalankan envsubst pada file di folder templates dan menaruh
