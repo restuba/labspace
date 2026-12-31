@@ -1,5 +1,5 @@
 import { ContentSchema, type Content, type Project } from '@labspace/content';
-import type { Db } from 'mongodb';
+import { MongoServerError, type Db } from 'mongodb';
 
 // How content is stored is not the API contract (`Content`):
 // - `sections`: one document per section, `_id` is the section name. Services
@@ -19,7 +19,16 @@ interface SectionDoc {
 
 type ProjectDoc = Project & { order: number };
 
+// Expected failures are results, not exceptions; the routes map them to status codes.
+export type WriteResult = { ok: true } | { ok: false; reason: 'not_found' | 'duplicate' | 'order_mismatch' };
+
 const toSectionDoc = (value: Content[SectionName]) => (Array.isArray(value) ? { items: value } : value);
+
+// E11000: the unique index on `slug` refused the write.
+const duplicateOr = (error: unknown): WriteResult => {
+  if (error instanceof MongoServerError && error.code === 11000) return { ok: false, reason: 'duplicate' };
+  throw error;
+};
 
 export const createContentRepository = (db: Db) => {
   const sections = db.collection<SectionDoc>('sections');
@@ -46,6 +55,56 @@ export const createContentRepository = (db: Db) => {
       return ContentSchema.parse({ ...stored, services: stored.services?.items, projects: projectList });
     },
 
+    replaceSection,
+
+    // A new project goes to the end of the list.
+    insertProject: async (project: Project): Promise<WriteResult> => {
+      const last = await projects.findOne({}, { sort: { order: -1 }, projection: { order: 1 } });
+      try {
+        await projects.insertOne({ ...project, order: (last?.order ?? -1) + 1 });
+        return { ok: true };
+      } catch (error) {
+        return duplicateOr(error);
+      }
+    },
+
+    // Replaces everything except the position. The slug may change, as long
+    // as no other project already uses the new one.
+    replaceProject: async (slug: string, project: Project): Promise<WriteResult> => {
+      const current = await projects.findOne({ slug }, { projection: { order: 1 } });
+      if (!current) return { ok: false, reason: 'not_found' };
+      const { _id: id, order } = current;
+      try {
+        await projects.replaceOne({ _id: id }, { ...project, order });
+        return { ok: true };
+      } catch (error) {
+        return duplicateOr(error);
+      }
+    },
+
+    deleteProject: async (slug: string): Promise<WriteResult> => {
+      const { deletedCount } = await projects.deleteOne({ slug });
+      return deletedCount === 1 ? { ok: true } : { ok: false, reason: 'not_found' };
+    },
+
+    // ponytail: one update per project, so not atomic. If it fails halfway,
+    // the order is partly applied; saving the order again repairs it. A
+    // transaction would make it atomic, but needs a replica set.
+    reorderProjects: async (slugs: string[]): Promise<WriteResult> => {
+      const current = await projects.distinct('slug');
+      const wanted = new Set(slugs);
+      // The new order must name every existing project exactly once.
+      const complete = wanted.size === slugs.length
+        && slugs.length === current.length
+        && current.every((slug) => wanted.has(slug));
+      if (!complete) return { ok: false, reason: 'order_mismatch' };
+
+      await projects.bulkWrite(slugs.map((slug, order) => ({
+        updateOne: { filter: { slug }, update: { $set: { order } } },
+      })));
+      return { ok: true };
+    },
+
     // ponytail: not atomic (delete, then insert), because transactions need a
     // replica set. Fine for seeding; the write endpoints change one document
     // at a time instead.
@@ -58,3 +117,5 @@ export const createContentRepository = (db: Db) => {
     },
   };
 };
+
+export type ContentRepository = ReturnType<typeof createContentRepository>;
