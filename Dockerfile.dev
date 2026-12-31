@@ -6,11 +6,11 @@ FROM node:22-alpine
 WORKDIR /app
 
 # Install dependency dulu (biar kena cache, sama seperti di production).
-# SENGAJA tanpa package-lock.json: lockfile hasil generate Mac tidak mencatat
-# binary native Linux yang dibutuhkan Rolldown (Vite 8). Tanpa lockfile, npm
-# menyusun dependency segar sesuai OS container = Linux.
-COPY package.json ./
-RUN npm install
+# Lockfile pnpm aman di-copy walau di-generate di Mac (penjelasan di Dockerfile).
+RUN corepack enable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/web/package.json apps/web/
+RUN pnpm install --frozen-lockfile
 
 # Kode sumber TIDAK di-COPY di sini — nanti kita "mount" dari laptop lewat
 # docker-compose, supaya setiap kamu edit file, container langsung lihat perubahannya.
@@ -20,4 +20,4 @@ EXPOSE 5173
 
 # "--host 0.0.0.0" WAJIB di dalam container. Tanpa ini Vite cuma dengar di
 # localhost DALAM container, jadi tidak bisa diakses dari browser laptop kamu.
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+CMD ["pnpm", "--filter", "@labspace/web", "run", "dev", "--host", "0.0.0.0"]

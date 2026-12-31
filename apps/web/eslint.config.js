@@ -4,7 +4,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import { configs, plugins } from 'eslint-config-airbnb-extended';
 
 export default defineConfig([
-  globalIgnores(['dist', 'reference/**', 'figma-plugin/**']),
+  globalIgnores(['dist']),
   {
     name: 'js/recommended',
     ...js.configs.recommended,

@@ -31,6 +31,8 @@ services:
       # Baris ini: setiap file yang kamu edit di laptop langsung terlihat di
       # container → hot reload jalan.
       - .:/app
-      # Baris ini melindungi node_modules milik container agar TIDAK ketimpa
-      # oleh folder host (yang mungkin kosong / beda OS). Ini trik umum & penting.
+      # Dua baris ini melindungi node_modules milik container (root & apps/web)
+      # agar TIDAK ketimpa oleh folder host (yang mungkin kosong / beda OS).
+      # Ini trik umum & penting.
       - /app/node_modules
+      - /app/apps/web/node_modules

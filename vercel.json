@@ -1,0 +1,4 @@
+{
+  "buildCommand": "pnpm --filter @labspace/web build",
+  "outputDirectory": "apps/web/dist"
+}
