@@ -26,15 +26,15 @@ export const AboutSchema = z.object({
   lines: z.array(z.string()),
 });
 
+// No `index` fields anywhere: display numbers ('01', '02', ...) come from the
+// position in the list, so reordering can never leave a stale number behind.
 export const CaseStudySchema = z.object({
   label: z.string(),
-  index: z.string(),
   title: z.string(),
   tagline: z.string(),
   liveHref: z.string(),
   codeHref: z.string(),
   architecture: z.array(z.object({
-    index: z.string(),
     title: z.string(),
     body: z.string(),
   })),
@@ -47,7 +47,6 @@ export const CaseStudySchema = z.object({
 export const ProjectSchema = z.object({
   // Stable identity for the API and dashboard; unique in the database.
   slug: z.string(),
-  index: z.string(),
   title: z.string(),
   tags: z.array(z.string()),
   description: z.string(),
@@ -55,11 +54,13 @@ export const ProjectSchema = z.object({
   // class: Tailwind only generates classes it finds in source code, never ones
   // that arrive from the API.
   mediaBg: z.string(),
-  href: z.string(),
-  // Projects with a case study open it in a modal; the rest link to `href`.
+  // Where the card links. No href = the card is not a link (e.g. client work
+  // that is not public).
+  href: z.string().optional(),
+  // Projects with a case study open it in a modal instead of following `href`.
   caseStudy: CaseStudySchema.optional(),
-  // Empty string = no screenshot yet; the card renders a built-in mockup.
-  image: z.string(),
+  // No image = no screenshot yet; the card renders a built-in mockup.
+  image: z.string().optional(),
   imageAlt: z.string(),
 });
 
@@ -70,7 +71,6 @@ export const ExpertiseHeadingSchema = z.object({
 
 export const ServiceSchema = z.object({
   title: z.string(),
-  index: z.string(),
   items: z.array(z.string()),
 });
 

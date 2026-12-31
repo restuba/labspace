@@ -10,6 +10,8 @@ import EditorMockup from './EditorMockup';
 
 interface ProjectModalProps {
   caseStudy: CaseStudy;
+  /** Display number of the project the case study belongs to, e.g. '01'. */
+  number: string;
   /** Viewport point where the user clicked — the circular reveal grows from here. */
   origin: { x: number; y: number };
   onClose: () => void;
@@ -43,7 +45,9 @@ function coverRadius(x: number, y: number) {
  * Rendered in a portal on <body> so it escapes the sticky/overflow-clip
  * ancestors of the projects section.
  */
-export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModalProps) {
+export default function ProjectModal({
+  caseStudy, number, origin, onClose,
+}: ProjectModalProps) {
   const backdropRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -265,7 +269,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
           className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 md:px-12 lg:px-20 h-16 bg-ink/70 backdrop-blur-xl border-b border-paper/10"
         >
           <div className="flex items-baseline gap-3 min-w-0">
-            <span className="swiss-num text-accent">{caseStudy.index}</span>
+            <span className="swiss-num text-accent">{number}</span>
             <span className="display text-lg font-bold tracking-tight truncate">{caseStudy.title}</span>
             <span className="hidden sm:inline eyebrow on-ink-subtle">{caseStudy.label}</span>
           </div>
@@ -289,7 +293,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
           <div className="grid md:grid-cols-12 gap-x-0 gap-y-10 items-center mb-24 md:mb-36">
             <div className="md:col-span-6">
               <div className="flex items-baseline gap-3 mb-8 border-b border-paper/20 pb-4" data-modal-item>
-                <span className="swiss-num text-accent">{caseStudy.index}</span>
+                <span className="swiss-num text-accent">{number}</span>
                 <span className="eyebrow on-ink-subtle">{caseStudy.label}</span>
               </div>
               <h2 className="swiss-h1 mb-6" data-modal-item>
@@ -338,7 +342,7 @@ export default function ProjectModal({ caseStudy, origin, onClose }: ProjectModa
           </h3>
           <div className="grid md:grid-cols-3 border-t border-l border-paper/15 mb-24 md:mb-36">
             {caseStudy.architecture.map((item, i) => (
-              <div key={item.index} className="arch-card group relative bg-ink p-8 md:p-10 flex flex-col overflow-hidden border-b border-r border-paper/15 hover:bg-paper hover:text-ink transition-colors duration-300" data-modal-item>
+              <div key={item.title} className="arch-card group relative bg-ink p-8 md:p-10 flex flex-col overflow-hidden border-b border-r border-paper/15 hover:bg-paper hover:text-ink transition-colors duration-300" data-modal-item>
                 <span className="swiss-num block text-5xl text-accent mb-6">
                   {String(i + 1).padStart(2, '0')}
                 </span>
