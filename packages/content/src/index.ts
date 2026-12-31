@@ -6,16 +6,22 @@ import { z } from 'zod';
 // ─── Building blocks ─────────────────────────────────────────────────────────
 // Every string and list has an upper bound, so one write cannot carry
 // megabytes of content. Text is trimmed, and required text cannot be empty.
-const line = z.string().trim().min(1).max(200);
-const paragraph = z.string().trim().min(1).max(2000);
-const word = z.string().trim().min(1).max(40);
-const list = <T extends z.ZodType>(item: T, max: number) => z.array(item).max(max);
+// The messages are written for people: the dashboard shows them next to the
+// field, and the API returns them in its 400 responses.
+const text = (max: number) => z.string().trim().min(1, 'Required').max(max, `At most ${max} characters`);
+const line = text(200);
+const paragraph = text(2000);
+const word = text(40);
+const list = <T extends z.ZodType>(item: T, max: number) => z.array(item).max(max, `At most ${max} items`);
 
 // http(s) only: a `javascript:` URL in an href would run script on the site.
-const webUrl = z.url({ protocol: /^https?$/ }).max(2000);
+const webUrl = z.url({ protocol: /^https?$/, error: 'A full URL starting with https://' }).max(2000, 'At most 2000 characters');
 // An absolute URL, or a path to a file the site serves from apps/web/public.
-const imageSrc = z.union([webUrl, z.string().regex(/^\/(?!\/)[\w\-./]+$/, 'a URL or a path like /images/x.png').max(500)]);
-const email = z.email().max(254);
+const imageSrc = z.union(
+  [webUrl, z.string().regex(/^\/(?!\/)[\w\-./]+$/).max(500)],
+  { error: 'A full URL, or a path like /images/x.png' },
+);
+const email = z.email({ error: 'A valid email address' }).max(254, 'At most 254 characters');
 
 // ─── Sections ────────────────────────────────────────────────────────────────
 export const SiteSchema = z.object({
@@ -58,14 +64,14 @@ export const CaseStudySchema = z.object({
 
 export const ProjectSchema = z.object({
   // Stable identity for the API and dashboard; unique in the database.
-  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'lowercase letters, digits and single hyphens').max(60),
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Lowercase letters, digits and single hyphens, e.g. my-project').max(60, 'At most 60 characters'),
   title: line,
   tags: list(word, 10),
   description: paragraph,
   // CSS color behind the media column, e.g. '#F0F0F0'. A color, not a Tailwind
   // class: Tailwind only generates classes it finds in source code, never ones
   // that arrive from the API.
-  mediaBg: z.string().regex(/^#[0-9a-f]{6}$/i, 'a hex color like #F0F0F0'),
+  mediaBg: z.string().regex(/^#[0-9a-f]{6}$/i, 'A hex color like #F0F0F0'),
   // Where the card links. No href = the card is not a link (e.g. client work
   // that is not public).
   href: webUrl.optional(),
@@ -99,7 +105,7 @@ export const CtaSchema = z.object({
   scrambleWords: list(word, 20),
   ctaLabel: line,
   // A web page or an email link.
-  ctaHref: z.url({ protocol: /^(https?|mailto)$/ }).max(2000),
+  ctaHref: z.url({ protocol: /^(https?|mailto)$/, error: 'A full URL (https://...) or an email link (mailto:...)' }).max(2000, 'At most 2000 characters'),
 });
 
 export const FooterSchema = z.object({
