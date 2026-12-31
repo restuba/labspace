@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { projects, caseStudies, type CaseStudy } from '../data';
+import { projects, type CaseStudy } from '../data';
 import EditorMockup from './EditorMockup';
 import ProjectModal from './ProjectModal';
 
@@ -17,14 +17,12 @@ export default function Projects() {
   const progressRef = useRef<HTMLDivElement>(null);
   const [modal, setModal] = useState<ModalState | null>(null);
 
-  // A card with a `caseStudy` key expands into the modal with a circular reveal
+  // A card with a case study expands into the modal with a circular reveal
   // growing from the exact click point. External projects keep their link.
   const openCaseStudy = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    key: string | undefined,
+    study: CaseStudy | undefined,
   ) => {
-    if (!key) return;
-    const study = caseStudies[key];
     if (!study) return;
     e.preventDefault();
     setModal({ caseStudy: study, origin: { x: e.clientX, y: e.clientY } });
@@ -217,7 +215,7 @@ export default function Projects() {
               </div>
 
               {/* Media — columns 6–12, hairline divider on the column line */}
-              <div className={`project-media col-span-12 md:col-span-7 h-60 md:h-auto overflow-hidden relative border-t md:border-t-0 md:border-l border-ink/15 ${p.mediaBg}`}>
+              <div className="project-media col-span-12 md:col-span-7 h-60 md:h-auto overflow-hidden relative border-t md:border-t-0 md:border-l border-ink/15" style={{ backgroundColor: p.mediaBg }}>
                 {p.image ? (
                   <img
                     src={p.image}
