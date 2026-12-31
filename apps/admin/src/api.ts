@@ -29,7 +29,14 @@ export const api = async <T = undefined>(
     headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  const data: unknown = res.status === 204 ? undefined : await res.json().catch(() => undefined);
+  const json = res.headers.get('content-type')?.includes('application/json') ?? false;
+  const data: unknown = json ? await res.json() : undefined;
   if (!res.ok) throw new ApiError(res.status, data);
+  // A success that is not JSON means the request never reached the API, e.g.
+  // the proxy is not running and the dev server answered with index.html.
+  // Fail here, loudly, instead of handing `undefined` to a page.
+  if (!json && res.status !== 204) {
+    throw new Error(`Expected JSON from /api${path} but got ${res.headers.get('content-type') ?? 'no content type'}. Is the API proxy running?`);
+  }
   return data as T;
 };

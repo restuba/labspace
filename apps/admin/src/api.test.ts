@@ -3,8 +3,8 @@ import {
 } from 'vitest';
 import { api, ApiError } from './api';
 
-const respondWith = (status: number, body?: unknown) => vi.fn(async () => (
-  new Response(body === undefined ? null : JSON.stringify(body), { status })
+const respondWith = (status: number, body?: unknown, contentType = 'application/json') => vi.fn(async () => (
+  new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'Content-Type': contentType } })
 ));
 
 afterEach(() => {
@@ -25,7 +25,7 @@ describe('api', () => {
   });
 
   it('returns nothing for 204 No Content', async () => {
-    vi.stubGlobal('fetch', respondWith(204));
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 204 })));
 
     expect(await api('/auth/logout', { method: 'POST' })).toBeUndefined();
   });
@@ -37,5 +37,11 @@ describe('api', () => {
 
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({ status: 400, body: { error: 'invalid_request' } });
+  });
+
+  it('fails loudly when a success is not JSON (the request never reached the API)', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('<!doctype html>', { status: 200, headers: { 'Content-Type': 'text/html' } })));
+
+    await expect(api('/auth/me')).rejects.toThrow(/Expected JSON from \/api\/auth\/me but got text\/html/);
   });
 });

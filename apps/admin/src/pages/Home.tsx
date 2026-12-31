@@ -1,12 +1,11 @@
 import type { Content } from '@labspace/content';
-import { useLoaderData } from 'react-router';
-
-const pad = (n: number) => String(n).padStart(2, '0');
+import { Link, useLoaderData } from 'react-router';
+import { pad } from '../forms';
+import { SECTION_NAMES, SECTIONS } from '../sections';
 
 // What is stored right now, straight from GET /content.
 export default function Home() {
   const content = useLoaderData<Content>();
-  const sections = Object.keys(content).filter((name) => name !== 'projects');
 
   return (
     <div className="space-y-16">
@@ -36,10 +35,14 @@ export default function Home() {
         <div className="flex items-baseline gap-3 border-b border-ink pb-3">
           <span className="swiss-num text-accent">02</span>
           <h2 className="eyebrow">Sections</h2>
-          <span className="swiss-num ml-auto text-muted">{pad(sections.length)}</span>
+          <span className="swiss-num ml-auto text-muted">{pad(SECTION_NAMES.length)}</span>
         </div>
         <ul className="flex flex-wrap gap-x-8 gap-y-2 pt-4 text-sm">
-          {sections.map((name) => <li key={name}>{name}</li>)}
+          {SECTION_NAMES.map((name) => (
+            <li key={name}>
+              <Link to={`/sections/${name}`} className="transition-colors hover:text-accent">{SECTIONS[name].label}</Link>
+            </li>
+          ))}
         </ul>
       </section>
     </div>

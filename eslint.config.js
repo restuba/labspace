@@ -45,6 +45,14 @@ export default defineConfig([
     },
   },
   {
+    // React Hook Form is used by spreading: <input {...register(name)} /> and
+    // <FormProvider {...form}>.
+    files: ['apps/admin/**/*.tsx'],
+    rules: {
+      'react/jsx-props-no-spreading': 'off',
+    },
+  },
+  {
     files: ['apps/{web,admin}/**/*.{jsx,tsx}'],
     rules: {
       'react/jsx-uses-react': 'off',
