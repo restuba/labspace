@@ -24,7 +24,12 @@ export function initMagnetic(): () => void {
     };
 
     const onLeave = () => {
-      gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' });
+      gsap.to(el, {
+        x: 0,
+        y: 0,
+        duration: 0.7,
+        ease: 'elastic.out(1, 0.4)',
+      });
     };
 
     el.addEventListener('mousemove', onMove);
