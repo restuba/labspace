@@ -1,0 +1,19 @@
+/* Design tokens shared by the site (apps/web) and the dashboard (apps/admin).
+   Tailwind turns each one into utilities: bg-ink, text-accent, font-sans, ... */
+@theme {
+  /* Swiss / International Typographic: white, black, one Swiss red. Disciplined,
+     neutral, precise — the grid and the type do the work, not colour. */
+  --color-primary: #111111;
+  --color-bg: #FFFFFF;
+  --color-secondary: #1A1A1A;
+  --color-accent: #E30613; /* Swiss red */
+  --color-ink: #111111;
+  --color-paper: #FFFFFF;
+  --color-muted: #767676;
+
+  /* Inter — a neutral grotesque standing in for Helvetica. One family, used
+     across the whole system with a disciplined scale. */
+  --font-serif: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", system-ui, sans-serif;
+}

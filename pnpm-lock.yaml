@@ -60,6 +60,9 @@ importers:
       '@labspace/content':
         specifier: workspace:*
         version: link:../../packages/content
+      '@labspace/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.5(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0))
@@ -113,6 +116,8 @@ importers:
       typescript:
         specifier: ~6.0.2
         version: 6.0.3
+
+  packages/theme: {}
 
 packages:
 
